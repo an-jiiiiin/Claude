@@ -11,7 +11,7 @@ for i, p in enumerate(posts, 1):
         CAPTIONS[num] = cap
 
 TABS = [("미션 1 · 1회차", "컬처클럽 소개"), ("미션 1 · 2회차", "브랜드 제대로 알기"),
-        ("미션 1 · 3회차", "캠페인 연대기"), ("미션 2", "바른생각 젤"), ("미션 3", "올리브영 콘돔")]
+        ("미션 1 · 3회차", "캠페인 연대기"), ("미션 2", "바른생각 젤"), ("미션 3", "올리브영 콘돔"), ("올리브영 체험단", "원더바스 팩클렌저")]
 REVIEWS = json.loads((ROOT / "posts" / "reviews.json").read_text(encoding="utf-8"))
 
 panels, tabs = [], []
@@ -28,6 +28,9 @@ for i, p in enumerate(posts, 1):
             for n in range(1, 6)
         )
         n_photo = "카드뉴스 5장"
+    elif i == 6:
+        cards = ""
+        n_photo = "사진 15장 + GIF 1개"
     else:
         m = i - 2
         cards = (f'<figure class="cn"><img src="png/m{m}-cover.png" alt="미션 {m} 표지 카드뉴스" width="1080" height="1350" loading="lazy">'
@@ -47,6 +50,8 @@ for i, p in enumerate(posts, 1):
     <div class="block-head"><h2>올리브영 앱 리뷰</h2><span class="hint">리뷰 작성 후 캡처해서 제출</span></div>
     <div class="rv-list">{items}</div>
   </div>'''
+    cards_block = (f'<div class="block"><div class="block-head"><h2>카드뉴스</h2><span class="hint">이미지를 길게 눌러 저장하세요</span></div>'
+                   f'<div class="cn-grid">{cards}</div></div>') if cards else ""
     panels.append(f'''
 <section class="panel" id="panel-ep{i}" data-ep="ep{i}" hidden>
   <div class="meta">
@@ -65,10 +70,7 @@ for i, p in enumerate(posts, 1):
     </div>
     <div class="paper"><div class="post" id="post-{i-1}">{p["html"]}</div></div>
   </div>{extra}
-  <div class="block">
-    <div class="block-head"><h2>카드뉴스</h2><span class="hint">이미지를 길게 눌러 저장하세요</span></div>
-    <div class="cn-grid">{cards}</div>
-  </div>
+  {cards_block}
 </section>''')
 
 DATA = json.dumps([{"title": p["title"], "plain": p["plain"]} for p in posts], ensure_ascii=False)
@@ -148,7 +150,7 @@ header.top p{{margin:6px 0 0;color:var(--muted)}}
 <div class="wrap">
   <header class="top">
     <h1><b>바른생각</b> 서포터즈 11월 미션</h1>
-    <p>미션 1 컬처클럽 3회 연재 · 미션 2 바른생각 젤 · 미션 3 올리브영 콘돔 · 업로드 기한 11/30(월) 23:59</p>
+    <p>미션 1 컬처클럽 3회 연재 · 미션 2 바른생각 젤 · 미션 3 올리브영 콘돔 · 올리브영 체험단 원더바스</p>
   </header>
   <nav class="tabs" aria-label="회차">{"".join(tabs)}</nav>
   {"".join(panels)}
@@ -162,6 +164,7 @@ header.top p{{margin:6px 0 0;color:var(--muted)}}
       <li>미션 2 본문 키워드: 올리브영 마사지젤 · 마사지젤 · 마사지젤 추천 · 수용성젤이 들어 있고 '러브젤' '윤활제'는 쓰지 않았어요.</li>
       <li>미션 3 본문 키워드: 편의점 콘돔 · 올리브영 콘돔 · 초박형 콘돔(에어핏) · 극초박형 콘돔(익스트림 에어핏)이 들어 있어요.</li>
       <li>올리브영 리뷰는 패키지 문구와 구매 이유 위주로 썼어요. 실제로 써 본 느낌을 한두 줄 더하면 더 자연스러워요.</li>
+      <li>원더바스: 공정위 문구는 맨 첫 줄에 있어요. 실선 박스 두 곳은 구매 링크를 에디터의 링크 › URL 입력으로 넣는 자리예요. 공백 제외 1,200자 이상, 사진 15장과 GIF 1개 자리가 들어 있어요.</li>
     </ul>
   </aside>
 </div>
@@ -173,7 +176,7 @@ const toast = document.getElementById("toast");
 let tt;
 function say(msg){{ toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove("show"), 1800); }}
 function show(){{
-  const ep = /^#ep[1-5]$/.test(location.hash) ? location.hash.slice(1) : "ep1";
+  const ep = /^#ep[1-6]$/.test(location.hash) ? location.hash.slice(1) : "ep1";
   document.querySelectorAll(".panel").forEach(p => p.hidden = p.dataset.ep !== ep);
   document.querySelectorAll(".tab").forEach(t => {{ if (t.dataset.ep === ep) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); }});
 }}
