@@ -11,7 +11,7 @@ for i, p in enumerate(posts, 1):
         CAPTIONS[num] = cap
 
 TABS = [("미션 1 · 1회차", "컬처클럽 소개"), ("미션 1 · 2회차", "브랜드 제대로 알기"),
-        ("미션 1 · 3회차", "캠페인 연대기"), ("미션 2", "바른생각 젤"), ("미션 3", "올리브영 콘돔"), ("올리브영 체험단", "원더바스 팩클렌저"), ("체험단", "BAS 옐로우 탈취제")]
+        ("미션 1 · 3회차", "캠페인 연대기"), ("미션 2", "바른생각 젤"), ("미션 3", "올리브영 콘돔"), ("올리브영 체험단", "원더바스 팩클렌저"), ("체험단", "BAS 옐로우 탈취제"), ("재테크", "연말정산 막차")]
 REVIEWS = json.loads((ROOT / "posts" / "reviews.json").read_text(encoding="utf-8"))
 
 panels, tabs = [], []
@@ -34,6 +34,12 @@ for i, p in enumerate(posts, 1):
     elif i == 7:
         cards = ""
         n_photo = "사진 15장 + 영상 2개 + GIF 1개"
+    elif i == 8:
+        caps = ["표지", "연금계좌 세액공제 한도", "환급액 표", "카드 25% 공식", "12월 체크리스트"]
+        cards = "".join(
+            f'<figure class="cn"><img src="png/f-{n}.png" alt="재테크 카드뉴스 {n}: {caps[n-1]}" width="1080" height="1350" loading="lazy">'
+            f'<figcaption><b>{n}</b> {caps[n-1]}</figcaption></figure>' for n in range(1, 6))
+        n_photo = "카드뉴스 5장"
     else:
         m = i - 2
         cards = (f'<figure class="cn"><img src="png/m{m}-cover.png" alt="미션 {m} 표지 카드뉴스" width="1080" height="1350" loading="lazy">'
@@ -153,7 +159,7 @@ header.top p{{margin:6px 0 0;color:var(--muted)}}
 <div class="wrap">
   <header class="top">
     <h1><b>바른생각</b> 서포터즈 11월 미션</h1>
-    <p>미션 1 컬처클럽 3회 연재 · 미션 2 바른생각 젤 · 미션 3 올리브영 콘돔 · 올리브영 체험단 원더바스 · BAS 옐로우 탈취제</p>
+    <p>미션 1 컬처클럽 3회 연재 · 미션 2 바른생각 젤 · 미션 3 올리브영 콘돔 · 올리브영 체험단 원더바스 · BAS 옐로우 탈취제 · 재테크</p>
   </header>
   <nav class="tabs" aria-label="회차">{"".join(tabs)}</nav>
   {"".join(panels)}
@@ -180,7 +186,7 @@ const toast = document.getElementById("toast");
 let tt;
 function say(msg){{ toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove("show"), 1800); }}
 function show(){{
-  const ep = /^#ep[1-7]$/.test(location.hash) ? location.hash.slice(1) : "ep1";
+  const ep = /^#ep[1-8]$/.test(location.hash) ? location.hash.slice(1) : "ep1";
   document.querySelectorAll(".panel").forEach(p => p.hidden = p.dataset.ep !== ep);
   document.querySelectorAll(".tab").forEach(t => {{ if (t.dataset.ep === ep) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); }});
 }}
