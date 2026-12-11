@@ -25,6 +25,7 @@ PALETTES = {
     "gel-soothing":  {"main": "#7F9A12", "deep": "#6E8A0C", "tint": "#F1F7D2"},  # 젤 내추럴 수딩 연두
     "airfit":        {"main": "#2F9C9A", "deep": "#25827F", "tint": "#E1F3F2"},  # 에어핏 민트
     "extreme":       {"main": "#2E9E48", "deep": "#25853B", "tint": "#E2F5E5"},  # 익스트림 에어핏 초록
+    "spa":           {"main": "#3C7D78", "deep": "#2F6662", "tint": "#E3F1EF"},  # 두피스파 세이지 그린
     "money":         {"main": "#1E7A5F", "deep": "#16634C", "tint": "#E2F2EC"},  # 재테크 편 딥그린
     "bas-yellow":    {"main": "#A87C00", "deep": "#8C6700", "tint": "#FFF5C7"},  # BAS 옐로우
     "wonderbath":    {"main": "#A8692A", "deep": "#8E561F", "tint": "#FBF1CF"},  # 원더바스 허니 앰버 · 레몬 옐로
@@ -90,6 +91,15 @@ def build(src: Path):
                 f'<span style="font-size:13px;color:{BRAND["sub"]};">{html.escape(cap)}</span></div>'
             )
             plain.append(f"[📷 {label} : {cap}]")
+        elif line.startswith("MAP "):
+            addr = line[4:].strip()
+            out.append(
+                f'<div style="margin:12px auto;max-width:520px;border:2px solid {BRAND["main"]};border-radius:8px;'
+                f'padding:16px 12px;text-align:center;background:{BRAND["tint"]};{FONT}">'
+                f'<span style="font-size:14px;font-weight:700;color:{BRAND["main"]};">🗺️ 지도 넣는 자리 · 에디터 › 장소</span><br>'
+                f'<span style="font-size:13px;color:{BRAND["sub"]};">{html.escape(addr)} 검색해서 첨부</span></div>'
+            )
+            plain.append(f"[🗺️ 지도 : {addr}]")
         elif line.startswith("LINKBOX "):
             url = line[8:].strip()
             out.append(
@@ -160,7 +170,7 @@ def build(src: Path):
 
 
 if __name__ == "__main__":
-    posts = [build(ROOT / "src" / f"post{i}.txt") for i in (1, 2, 3, 4, 5, 6, 7, 8)]
+    posts = [build(ROOT / "src" / f"post{i}.txt") for i in range(1, 11)]
     for i, p in enumerate(posts, 1):
         (ROOT / f"post{i}.html").write_text(
             f'<!doctype html><meta charset="utf-8"><title>{html.escape(p["title"])}</title>'

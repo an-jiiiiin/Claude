@@ -11,7 +11,7 @@ for i, p in enumerate(posts, 1):
         CAPTIONS[num] = cap
 
 TABS = [("미션 1 · 1회차", "컬처클럽 소개"), ("미션 1 · 2회차", "브랜드 제대로 알기"),
-        ("미션 1 · 3회차", "캠페인 연대기"), ("미션 2", "바른생각 젤"), ("미션 3", "올리브영 콘돔"), ("올리브영 체험단", "원더바스 팩클렌저"), ("체험단", "BAS 옐로우 탈취제"), ("재테크", "연말정산 막차")]
+        ("미션 1 · 3회차", "캠페인 연대기"), ("미션 2", "바른생각 젤"), ("미션 3", "올리브영 콘돔"), ("올리브영 체험단", "원더바스 팩클렌저"), ("체험단", "BAS 옐로우 탈취제"), ("재테크", "연말정산 막차"), ("재테크", "파킹통장 vs CMA"), ("체험단", "선유도 두피스파")]
 REVIEWS = json.loads((ROOT / "posts" / "reviews.json").read_text(encoding="utf-8"))
 
 panels, tabs = [], []
@@ -40,6 +40,15 @@ for i, p in enumerate(posts, 1):
             f'<figure class="cn"><img src="png/f-{n}.png" alt="재테크 카드뉴스 {n}: {caps[n-1]}" width="1080" height="1350" loading="lazy">'
             f'<figcaption><b>{n}</b> {caps[n-1]}</figcaption></figure>' for n in range(1, 6))
         n_photo = "카드뉴스 5장"
+    elif i == 9:
+        caps = ["표지", "파킹통장", "CMA", "한눈에 비교", "쓰임새별 공식"]
+        cards = "".join(
+            f'<figure class="cn"><img src="png/pk-{n}.png" alt="파킹통장 카드뉴스 {n}: {caps[n-1]}" width="1080" height="1350" loading="lazy">'
+            f'<figcaption><b>{n}</b> {caps[n-1]}</figcaption></figure>' for n in range(1, 6))
+        n_photo = "카드뉴스 5장"
+    elif i == 10:
+        cards = ""
+        n_photo = "사진 15장 + GIF 1개 + 지도 + 공정위 배너"
     else:
         m = i - 2
         cards = (f'<figure class="cn"><img src="png/m{m}-cover.png" alt="미션 {m} 표지 카드뉴스" width="1080" height="1350" loading="lazy">'
@@ -159,7 +168,7 @@ header.top p{{margin:6px 0 0;color:var(--muted)}}
 <div class="wrap">
   <header class="top">
     <h1><b>바른생각</b> 서포터즈 11월 미션</h1>
-    <p>미션 1 컬처클럽 3회 연재 · 미션 2 바른생각 젤 · 미션 3 올리브영 콘돔 · 올리브영 체험단 원더바스 · BAS 옐로우 탈취제 · 재테크</p>
+    <p>미션 1 컬처클럽 3회 연재 · 미션 2 바른생각 젤 · 미션 3 올리브영 콘돔 · 올리브영 체험단 원더바스 · BAS 옐로우 탈취제 · 재테크 · 선유도 두피스파</p>
   </header>
   <nav class="tabs" aria-label="회차">{"".join(tabs)}</nav>
   {"".join(panels)}
@@ -175,6 +184,7 @@ header.top p{{margin:6px 0 0;color:var(--muted)}}
       <li>올리브영 리뷰는 패키지 문구와 구매 이유 위주로 썼어요. 실제로 써 본 느낌을 한두 줄 더하면 더 자연스러워요.</li>
       <li>원더바스: 공정위 문구는 맨 첫 줄에 있어요. 실선 박스 두 곳은 구매 링크를 에디터의 링크 › URL 입력으로 넣는 자리예요. 공백 제외 1,200자 이상, 사진 15장과 GIF 1개 자리가 들어 있어요.</li>
       <li>BAS: 공정위 문구가 첫 줄에 있고 '냄새엔 BAS' 문구가 인용과 마무리에 들어 있어요. 링크 박스에는 체험단 페이지의 구매 링크 전체 주소를 링크 › URL 입력으로 넣어 주세요.</li>
+      <li>선유도 두피스파: 맨 위에 리뷰노트 공정위 배너 이미지(#협찬)를 '공정위 이미지 주소 복사'로 넣고, 지도 자리에는 에디터의 장소 기능으로 주소를 첨부해 주세요.</li>
     </ul>
   </aside>
 </div>
@@ -186,7 +196,7 @@ const toast = document.getElementById("toast");
 let tt;
 function say(msg){{ toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove("show"), 1800); }}
 function show(){{
-  const ep = /^#ep[1-8]$/.test(location.hash) ? location.hash.slice(1) : "ep1";
+  const ep = /^#ep([1-9]|10)$/.test(location.hash) ? location.hash.slice(1) : "ep1";
   document.querySelectorAll(".panel").forEach(p => p.hidden = p.dataset.ep !== ep);
   document.querySelectorAll(".tab").forEach(t => {{ if (t.dataset.ep === ep) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); }});
 }}
