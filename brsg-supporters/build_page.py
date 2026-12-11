@@ -11,7 +11,7 @@ for i, p in enumerate(posts, 1):
         CAPTIONS[num] = cap
 
 TABS = [("미션 1 · 1회차", "컬처클럽 소개"), ("미션 1 · 2회차", "브랜드 제대로 알기"),
-        ("미션 1 · 3회차", "캠페인 연대기"), ("미션 2", "바른생각 젤"), ("미션 3", "올리브영 콘돔"), ("올리브영 체험단", "원더바스 팩클렌저"), ("체험단", "BAS 옐로우 탈취제"), ("재테크", "연말정산 막차"), ("재테크", "파킹통장 vs CMA"), ("체험단", "선유도 두피스파")]
+        ("미션 1 · 3회차", "캠페인 연대기"), ("미션 2", "바른생각 젤"), ("미션 3", "올리브영 콘돔"), ("올리브영 체험단", "원더바스 팩클렌저"), ("체험단", "BAS 옐로우 탈취제"), ("재테크", "연말정산 막차"), ("재테크", "파킹통장 vs CMA"), ("체험단", "선유도 두피스파"), ("재테크", "ISA 만기 활용법")]
 REVIEWS = json.loads((ROOT / "posts" / "reviews.json").read_text(encoding="utf-8"))
 
 panels, tabs = [], []
@@ -44,6 +44,12 @@ for i, p in enumerate(posts, 1):
         caps = ["표지", "파킹통장", "CMA", "한눈에 비교", "쓰임새별 공식"]
         cards = "".join(
             f'<figure class="cn"><img src="png/pk-{n}.png" alt="파킹통장 카드뉴스 {n}: {caps[n-1]}" width="1080" height="1350" loading="lazy">'
+            f'<figcaption><b>{n}</b> {caps[n-1]}</figcaption></figure>' for n in range(1, 6))
+        n_photo = "카드뉴스 5장"
+    elif i == 11:
+        caps = ["표지", "ISA 기본 구조", "만기 후 선택지 3가지", "연금계좌 이전 추가 세액공제", "ISA 만기 루틴"]
+        cards = "".join(
+            f'<figure class="cn"><img src="png/isa-{n}.png" alt="ISA 카드뉴스 {n}: {caps[n-1]}" width="1080" height="1350" loading="lazy">'
             f'<figcaption><b>{n}</b> {caps[n-1]}</figcaption></figure>' for n in range(1, 6))
         n_photo = "카드뉴스 5장"
     elif i == 10:
@@ -196,7 +202,7 @@ const toast = document.getElementById("toast");
 let tt;
 function say(msg){{ toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove("show"), 1800); }}
 function show(){{
-  const ep = /^#ep([1-9]|10)$/.test(location.hash) ? location.hash.slice(1) : "ep1";
+  const ep = /^#ep([1-9]|1[01])$/.test(location.hash) ? location.hash.slice(1) : "ep1";
   document.querySelectorAll(".panel").forEach(p => p.hidden = p.dataset.ep !== ep);
   document.querySelectorAll(".tab").forEach(t => {{ if (t.dataset.ep === ep) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); }});
 }}

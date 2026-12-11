@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>파킹통장 카드뉴스</title>
+<style>
+/* Layout: 1080×1350 (4:5) 카드, 12컬럼 그리드 · 72px 마진 · 24px 거터 */
+@font-face{font-family:Pretendard;font-weight:400;src:url(fonts/Pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:500;src:url(fonts/Pretendard-Medium.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:600;src:url(fonts/Pretendard-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:700;src:url(fonts/Pretendard-Bold.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:800;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:900;src:url(fonts/Pretendard-Black.woff2) format("woff2")}
+
+:root{
+  /* 바른생각 키컬러 — 브랜드 가이드 값으로 교체하면 15장 전부 바뀝니다 */
+  --brand:#1E7A5F;
+  --brand-deep:#16634C;
+  --brand-tint:#E2F2EC;
+  --ink:#14211C;
+  --paper:#FFFFFF;
+  --line:#DDEBE5;
+  --muted:#7C8A85;
+
+  --m:72px; --g:24px; --r:28px;
+  --t-hero:104px; --t-h1:76px; --t-h2:48px; --t-body:34px; --t-cap:26px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:Pretendard,sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+
+/* ── Card shell ───────────────────────── */
+.card{width:1080px;height:1350px;background:var(--paper);position:relative;overflow:hidden;
+  display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto 1fr auto;column-gap:var(--g);
+  padding:var(--m);margin:0 0 40px}
+.card.is-brand{background:var(--brand);color:#fff}
+.card.is-tint{background:var(--brand-tint)}
+
+/* ── Header / footer components ───────── */
+.c-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;
+  font-size:var(--t-cap);font-weight:700;letter-spacing:.02em}
+.c-series{display:flex;align-items:center;gap:14px}
+.c-series i{width:18px;height:18px;border-radius:50%;background:var(--brand);display:block}
+.is-brand .c-series i{background:#fff}
+.c-page{font-variant-numeric:tabular-nums;color:var(--muted)}
+.is-brand .c-page{color:rgba(255,255,255,.75)}
+.c-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;
+  font-size:22px;font-weight:600;color:var(--muted);border-top:2px solid var(--line);padding-top:24px}
+.is-brand .c-foot{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.3)}
+.is-tint .c-foot{border-color:#C5E0D5}
+
+.c-body{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);
+  row-gap:var(--g);align-content:center}
+
+/* ── Type components ──────────────────── */
+.chip{grid-column:1/-1;justify-self:start;display:inline-block;padding:12px 26px;border-radius:999px;
+  background:var(--brand);color:#fff;font-size:var(--t-cap);font-weight:800;letter-spacing:.02em}
+.is-brand .chip{background:#fff;color:var(--brand)}
+.chip.ghost{background:transparent;border:3px solid currentColor;color:var(--brand)}
+.is-brand .chip.ghost{color:#fff}
+.hero{grid-column:1/-1;font-size:var(--t-hero);font-weight:900;line-height:1.12;letter-spacing:-.035em}
+.h1{grid-column:1/-1;font-size:var(--t-h1);font-weight:800;line-height:1.2;letter-spacing:-.03em}
+.h1 em,.hero em{font-style:normal;color:var(--brand)}
+.is-brand .h1 em,.is-brand .hero em{color:var(--ink)}
+.lead{grid-column:1/-1;font-size:var(--t-body);font-weight:500;line-height:1.6;color:#4A4544}
+.is-brand .lead{color:rgba(255,255,255,.92)}
+.spacer{grid-column:1/-1;height:24px}
+
+/* ── Cell component (grid tile) ────────── */
+.cell{background:var(--paper);border:3px solid var(--line);border-radius:var(--r);padding:36px 34px;
+  display:flex;flex-direction:column;gap:14px;min-width:0}
+.is-tint .cell{border-color:transparent}
+.cell.fill{background:var(--brand);border-color:var(--brand);color:#fff}
+.cell.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.cell .k{font-size:24px;font-weight:800;color:var(--brand);letter-spacing:.04em}
+.cell.fill .k,.cell.dark .k{color:rgba(255,255,255,.75)}
+.cell .v{font-size:40px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.cell .d{font-size:27px;font-weight:500;line-height:1.55;color:#5B5553}
+.cell.fill .d,.cell.dark .d{color:rgba(255,255,255,.85)}
+.cell .num{font-size:96px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--brand);font-variant-numeric:tabular-nums}
+.cell.fill .num{color:#fff}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}
+.s5{grid-column:span 5}.s4{grid-column:span 4}
+
+/* ── Timeline row component ────────────── */
+.tl{grid-column:1/-1;display:grid;grid-template-columns:230px 1fr;column-gap:36px;padding:34px 0;border-top:3px solid var(--line)}
+.tl:last-child{border-bottom:3px solid var(--line)}
+.tl .y{font-size:56px;font-weight:900;color:var(--brand);letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.tl .y small{display:block;font-size:24px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:8px}
+.tl .t{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.tl .d{font-size:28px;font-weight:500;line-height:1.55;color:#5B5553;margin-top:10px}
+
+/* ── Decorative cover mark ─────────────── */
+.mark{position:absolute;right:-140px;bottom:-160px;width:640px;height:640px;border-radius:50%;
+  border:56px solid rgba(255,255,255,.14);pointer-events:none}
+.mark.inner{right:40px;bottom:40px;width:260px;height:260px;border-width:40px;border-color:rgba(255,255,255,.22)}
+.mark.red{border-color:rgba(229,50,45,.10)}
+.vs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.vs .cell .v{font-size:44px}
+.list{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:28px;font-weight:600;line-height:1.45}
+.list li::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;margin:0 14px 4px 0;opacity:.6}
+.kw{display:flex;flex-wrap:wrap;gap:14px}
+.kw span{padding:12px 24px;border-radius:999px;border:3px solid rgba(255,255,255,.6);font-size:26px;font-weight:700}
+.is-brand .hero em{color:#BFF0DC}
+.chk{grid-column:1/-1;list-style:none;display:flex;flex-direction:column;gap:22px}
+.chk li{display:flex;gap:24px;align-items:center;font-size:42px;font-weight:800;letter-spacing:-.02em;padding:26px 34px;border-radius:24px;background:rgba(255,255,255,.12)}
+.chk li b{flex:none;width:52px;height:52px;border-radius:14px;background:#fff;color:var(--brand);display:grid;place-items:center;font-size:34px}
+.rt{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:4px solid var(--ink)}
+.rt div{padding:30px 22px;border-bottom:3px solid var(--line);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.rt .h{font-size:24px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.rt .big{font-size:52px;font-weight:900;color:var(--brand);letter-spacing:-.03em}
+.rt .lab{font-size:30px;font-weight:800}
+.rt .lab small{display:block;font-size:24px;color:var(--muted);font-weight:700;margin-top:6px}
+</style>
+</head>
+<body>
+<section class="card is-brand" id="isa-1">
+  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 재테크 · ISA 만기</span><span class="c-page">01 / 05</span></header>
+  <div class="c-body">
+    <span class="chip">MONEY TIP</span>
+    <div class="spacer"></div>
+    <h1 class="hero">ISA 만기<br>그냥 찾으면<br><em>아까워요</em></h1>
+    <div class="spacer"></div>
+    <p class="lead s8">연금계좌로 옮기면<br>세액공제 대상 최대 300만 원 추가</p>
+  </div>
+  <footer class="c-foot"><span>ISA · 연금저축 · IRP</span><span>재테크</span></footer>
+  <div class="mark"></div><div class="mark inner"></div>
+</section>
+
+<section class="card" id="isa-2">
+  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 재테크 · ISA 만기</span><span class="c-page">02 / 05</span></header>
+  <div class="c-body">
+    <span class="chip ghost">01</span>
+    <h2 class="h1"><em>ISA</em><br>다시 짚어 보기</h2>
+    <div class="spacer"></div>
+    <div class="cell s6"><span class="k">납입 한도</span><span class="v">연 2,000만 원</span><span class="d">총 1억 원까지</span></div>
+    <div class="cell fill s6"><span class="k">의무 가입</span><span class="num">3<span style="font-size:44px">년</span></span><span class="d">채워야 비과세</span></div>
+    <div class="cell s12"><span class="k">비과세 한도</span><span class="v">일반형 200만 원 · 서민형 400만 원</span><span class="d">넘는 수익은 9.9% 분리과세</span></div>
+  </div>
+  <footer class="c-foot"><span>개인종합자산관리계좌</span><span>재테크</span></footer>
+</section>
+
+<section class="card is-tint" id="isa-3">
+  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 재테크 · ISA 만기</span><span class="c-page">03 / 05</span></header>
+  <div class="c-body">
+    <span class="chip">02</span>
+    <h2 class="h1">만기가 되면<br><em>선택지 3가지</em></h2>
+    <div class="spacer"></div>
+    <div class="cell s12"><span class="k">A</span><span class="v">해지하고 찾아 쓰기</span><span class="d">곧 쓸 돈이라면</span></div>
+    <div class="cell s12"><span class="k">B</span><span class="v">만기 연장</span><span class="d">비과세 한도는 새로 생기지 않아요</span></div>
+    <div class="cell fill s12"><span class="k">C · 추천</span><span class="v">해지 후 연금계좌로 이전</span><span class="d">노후 자금이라면 가장 유리</span></div>
+  </div>
+  <footer class="c-foot"><span>쓰임새에 맞게 고르기</span><span>재테크</span></footer>
+</section>
+
+<section class="card" id="isa-4">
+  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 재테크 · ISA 만기</span><span class="c-page">04 / 05</span></header>
+  <div class="c-body">
+    <span class="chip ghost">03</span>
+    <h2 class="h1">연금계좌 이전<br><em>추가 세액공제</em></h2>
+    <div class="spacer"></div>
+    <div class="cell fill s12"><span class="k">이전 금액의 10%</span><span class="num">300<span style="font-size:44px">만 원까지</span></span><span class="d">기존 연금계좌 한도 900만 원과 별도</span></div>
+    <div class="rt">
+      <div class="h">총급여</div><div class="h">공제율</div><div class="h">환급 예상</div>
+      <div class="lab">5,500만 원 이하</div><div class="big" style="font-size:40px">16.5%</div><div class="big" style="font-size:40px">약 49.5만</div>
+      <div class="lab">5,500만 원 초과</div><div class="big" style="font-size:40px">13.2%</div><div class="big" style="font-size:40px">약 39.6만</div>
+    </div>
+  </div>
+  <footer class="c-foot"><span>3,000만 원 이전 기준</span><span>재테크</span></footer>
+</section>
+
+<section class="card is-brand" id="isa-5">
+  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 재테크 · ISA 만기</span><span class="c-page">05 / 05</span></header>
+  <div class="c-body">
+    <span class="chip">ROUTINE</span>
+    <h2 class="h1">일리의<br><em style="color:#BFF0DC">ISA 만기 루틴</em></h2>
+    <div class="spacer"></div>
+    <ul class="chk">
+      <li><b>1</b>만기 전 연금저축 · IRP 개설</li>
+      <li><b>2</b>만기 후 60일 기한 메모</li>
+      <li><b>3</b>연금계좌 이전 입금 확인</li>
+      <li><b>4</b>새 ISA 열고 3년 다시 시작</li>
+    </ul>
+  </div>
+  <footer class="c-foot"><span>기한과 조건은 금융회사 확인</span><span>재테크</span></footer>
+  <div class="mark"></div>
+</section>
+</body>
+</html>
