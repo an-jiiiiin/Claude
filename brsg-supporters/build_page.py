@@ -1,6 +1,7 @@
 """Assemble the artifact page (index.html) from posts/posts.json + cardnews/png."""
 import html
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -12,10 +13,14 @@ for i, p in enumerate(posts, 1):
 
 TABS = [("미션 1 · 1회차", "컬처클럽 소개"), ("미션 1 · 2회차", "브랜드 제대로 알기"),
         ("미션 1 · 3회차", "캠페인 연대기"), ("미션 2", "바른생각 젤"), ("미션 3", "올리브영 콘돔"), ("올리브영 체험단", "원더바스 팩클렌저"), ("체험단", "BAS 옐로우 탈취제"), ("재테크", "연말정산 막차"), ("재테크", "파킹통장 vs CMA"), ("체험단", "선유도 두피스파"), ("재테크", "ISA 만기 활용법"), ("재테크", "잠자는 내 돈 찾기")]
+SET = sys.argv[1] if len(sys.argv) > 1 else "brsg"
+MONEY = [8, 9, 11, 12]
+SHOW = MONEY[::-1] if SET == "money" else [i for i in range(1, len(posts) + 1) if i not in MONEY]
 REVIEWS = json.loads((ROOT / "posts" / "reviews.json").read_text(encoding="utf-8"))
 
 panels, tabs = [], []
-for i, p in enumerate(posts, 1):
+for i in SHOW:
+    p = posts[i - 1]
     tabs.append(
         f'<a class="tab" href="#ep{i}" data-ep="ep{i}"><span class="tab-n">{TABS[i-1][0]}</span>'
         f'<span class="tab-t">{TABS[i-1][1]}</span></a>'
@@ -55,7 +60,7 @@ for i, p in enumerate(posts, 1):
     elif i == 12:
         caps = ["표지", "어카운트인포 계좌 정리", "카드포인트 현금화", "휴면예금과 숨은 보험금", "연말 10분 루틴"]
         cards = "".join(
-            f'<figure class="cn"><img src="png/hd-{n}.png" alt="숨은 돈 찾기 카드뉴스 {n}: {caps[n-1]}" width="1080" height="1350" loading="lazy">'
+            f'<figure class="cn"><img src="png/hp-{n}.png" alt="숨은 돈 찾기 카드뉴스 {n}: {caps[n-1]}" width="1080" height="1350" loading="lazy">'
             f'<figcaption><b>{n}</b> {caps[n-1]}</figcaption></figure>' for n in range(1, 6))
         n_photo = "카드뉴스 5장"
     elif i == 10:
@@ -103,8 +108,8 @@ for i, p in enumerate(posts, 1):
   {cards_block}
 </section>''')
 
-DATA = json.dumps([{"title": p["title"], "plain": p["plain"]} for p in posts], ensure_ascii=False)
-REV = json.dumps([r["text"] for r in REVIEWS], ensure_ascii=False)
+DATA = json.dumps({str(i - 1): {"title": posts[i - 1]["title"], "plain": posts[i - 1]["plain"]} for i in SHOW}, ensure_ascii=False)
+REV = json.dumps([r["text"] for r in REVIEWS] if SET != "money" else [], ensure_ascii=False)
 
 page = f'''<title>바른생각 서포터즈 원고</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -203,12 +208,13 @@ header.top p{{margin:6px 0 0;color:var(--muted)}}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const DATA = {DATA};
+const FIRST = "ep{SHOW[0]}";
 const REV = {REV};
 const toast = document.getElementById("toast");
 let tt;
 function say(msg){{ toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove("show"), 1800); }}
 function show(){{
-  const ep = /^#ep([1-9]|1[0-2])$/.test(location.hash) ? location.hash.slice(1) : "ep1";
+  const want = location.hash.slice(1); const ep = document.querySelector(`.panel[data-ep="${{want}}"]`) ? want : FIRST;
   document.querySelectorAll(".panel").forEach(p => p.hidden = p.dataset.ep !== ep);
   document.querySelectorAll(".tab").forEach(t => {{ if (t.dataset.ep === ep) t.setAttribute("aria-current","page"); else t.removeAttribute("aria-current"); }});
 }}
@@ -245,5 +251,24 @@ document.addEventListener("click", async e => {{
 }});
 </script>
 '''
-(ROOT / "index.html").write_text(page, encoding="utf-8")
-print("index.html written", len(page))
+if SET == "money":
+    import re
+    page = page.replace("<title>바른생각 서포터즈 원고</title>", "<title>일리 재테크 원고</title>")
+    page = re.sub(r"<h1><b>바른생각</b>.*?</h1>", "<h1><b>일리의 잡학다식</b> 재테크 원고</h1>", page)
+    page = re.sub(r"(</h1>\n    <p>).*?(</p>)", r"\1격일 재테크 연재 · 최신 편이 맨 앞이에요\2", page, count=1)
+    for a, b in [("#E5322D", "#1E7A5F"), ("#B4231F", "#16634C"), ("#FDECEA", "#E2F2EC"),
+                 ("#FF5A52", "#4FC79E"), ("#FF8A84", "#8BDDBF"), ("#3A1E1D", "#173A2E"),
+                 ("#F7F4F3", "#F3F7F5"), ("#E9E1DF", "#DCE8E3")]:
+        page = page.replace(a, b)
+    page = re.sub(r"<ul>\s*<li>'서식 포함 복사'.*?</ul>", """<ul>
+      <li>'서식 포함 복사'는 PC 네이버 블로그 에디터에서 서식이 가장 잘 유지돼요. 모바일 앱은 굵기·색 일부가 빠질 수 있어요.</li>
+      <li>점선 박스는 사진 넣는 자리예요. 같은 번호의 카드뉴스로 바꿔 넣으면 돼요.</li>
+      <li>잠자는 내 돈 찾기 카드뉴스 배경은 AI로 생성한 이미지예요. 실제 상품이나 기관 화면이 아니에요.</li>
+      <li>어카운트인포에서 바로 해지할 수 있는 계좌 금액 기준은 자료마다 달라서 본문에 숫자를 넣지 않았어요. 올리기 전에 공식 안내를 확인해 주세요.</li>
+      <li>숫자와 제도는 글 쓰는 시점 기준이에요. 금리와 세법은 바뀔 수 있어요.</li>
+    </ul>""", page, count=1, flags=re.S)
+    (ROOT / "money.html").write_text(page, encoding="utf-8")
+    print("money.html written", len(page))
+else:
+    (ROOT / "index.html").write_text(page, encoding="utf-8")
+    print("index.html written", len(page))
