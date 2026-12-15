@@ -29,6 +29,7 @@ PALETTES = {
     "money":         {"main": "#1E7A5F", "deep": "#16634C", "tint": "#E2F2EC"},  # 재테크 편 딥그린
     "bas-yellow":    {"main": "#A87C00", "deep": "#8C6700", "tint": "#FFF5C7"},  # BAS 옐로우
     "life":          {"main": "#C2386A", "deep": "#A32B57", "tint": "#FCE8EF"},  # 일상 · 뷰티 로즈 핑크
+    "momoglow":      {"main": "#C4501C", "deep": "#A8421A", "tint": "#FDEBDD"},  # 모모글로우 망고 · 천도복숭아 오렌지
     "wonderbath":    {"main": "#A8692A", "deep": "#8E561F", "tint": "#FBF1CF"},  # 원더바스 허니 앰버 · 레몬 옐로
 }
 
@@ -171,7 +172,7 @@ def build(src: Path):
 
 
 if __name__ == "__main__":
-    posts = [build(ROOT / "src" / f"post{i}.txt") for i in range(1, 14)]
+    posts = [build(ROOT / "src" / f"post{i}.txt") for i in range(1, 15)]
     for i, p in enumerate(posts, 1):
         (ROOT / f"post{i}.html").write_text(
             f'<!doctype html><meta charset="utf-8"><title>{html.escape(p["title"])}</title>'
