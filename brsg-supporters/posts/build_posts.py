@@ -32,6 +32,7 @@ PALETTES = {
     "momoglow":      {"main": "#C4501C", "deep": "#A8421A", "tint": "#FDEBDD"},  # 모모글로우 망고 · 천도복숭아 오렌지
     "winter":        {"main": "#2F5A9E", "deep": "#234780", "tint": "#E6EEFA"},  # 겨울 축제 네이비 블루
     "gift":          {"main": "#B23A48", "deep": "#962E3B", "tint": "#FBE9EA"},  # 연말 선물 크랜베리 레드
+    "skin":          {"main": "#7454B0", "deep": "#5E3F99", "tint": "#F0EAFA"},  # 겨울 스킨케어 라벤더
     "wonderbath":    {"main": "#A8692A", "deep": "#8E561F", "tint": "#FBF1CF"},  # 원더바스 허니 앰버 · 레몬 옐로
 }
 
@@ -174,7 +175,7 @@ def build(src: Path):
 
 
 if __name__ == "__main__":
-    posts = [build(ROOT / "src" / f"post{i}.txt") for i in range(1, 20)]
+    posts = [build(ROOT / "src" / f"post{i}.txt") for i in range(1, 21)]
     for i, p in enumerate(posts, 1):
         (ROOT / f"post{i}.html").write_text(
             f'<!doctype html><meta charset="utf-8"><title>{html.escape(p["title"])}</title>'

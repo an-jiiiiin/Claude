@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>겨울 건조 피부 카드뉴스</title>
+<style>
+/* Layout: 1080×1350 (4:5) 카드, 12컬럼 그리드 · 72px 마진 · 24px 거터 */
+@font-face{font-family:Pretendard;font-weight:400;src:url(fonts/Pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:500;src:url(fonts/Pretendard-Medium.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:600;src:url(fonts/Pretendard-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:700;src:url(fonts/Pretendard-Bold.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:800;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:900;src:url(fonts/Pretendard-Black.woff2) format("woff2")}
+
+:root{
+  /* 바른생각 키컬러 — 브랜드 가이드 값으로 교체하면 15장 전부 바뀝니다 */
+  --brand:#7454B0;
+  --brand-deep:#5E3F99;
+  --brand-tint:#F0EAFA;
+  --ink:#1E1630;
+  --paper:#FFFFFF;
+  --line:#E3DAF2;
+  --muted:#80779A;
+
+  --m:72px; --g:24px; --r:28px;
+  --t-hero:104px; --t-h1:76px; --t-h2:48px; --t-body:34px; --t-cap:26px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:Pretendard,sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+
+/* ── Card shell ───────────────────────── */
+.card{width:1080px;height:1350px;background:var(--paper);position:relative;overflow:hidden;
+  display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto 1fr auto;column-gap:var(--g);
+  padding:var(--m);margin:0 0 40px}
+.card.is-brand{background:var(--brand);color:#fff}
+.card.is-tint{background:var(--brand-tint)}
+
+/* ── Header / footer components ───────── */
+.c-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;
+  font-size:var(--t-cap);font-weight:700;letter-spacing:.02em}
+.c-series{display:flex;align-items:center;gap:14px}
+.c-series i{width:18px;height:18px;border-radius:50%;background:var(--brand);display:block}
+.is-brand .c-series i{background:#fff}
+.c-page{font-variant-numeric:tabular-nums;color:var(--muted)}
+.is-brand .c-page{color:rgba(255,255,255,.75)}
+.c-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;
+  font-size:22px;font-weight:600;color:var(--muted);border-top:2px solid var(--line);padding-top:24px}
+.is-brand .c-foot{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.3)}
+.is-tint .c-foot{border-color:#D6C9EE}
+
+.c-body{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);
+  row-gap:var(--g);align-content:center}
+
+/* ── Type components ──────────────────── */
+.chip{grid-column:1/-1;justify-self:start;display:inline-block;padding:12px 26px;border-radius:999px;
+  background:var(--brand);color:#fff;font-size:var(--t-cap);font-weight:800;letter-spacing:.02em}
+.is-brand .chip{background:#fff;color:var(--brand)}
+.chip.ghost{background:transparent;border:3px solid currentColor;color:var(--brand)}
+.is-brand .chip.ghost{color:#fff}
+.hero{grid-column:1/-1;font-size:var(--t-hero);font-weight:900;line-height:1.12;letter-spacing:-.035em}
+.h1{grid-column:1/-1;font-size:var(--t-h1);font-weight:800;line-height:1.2;letter-spacing:-.03em}
+.h1 em,.hero em{font-style:normal;color:var(--brand)}
+.is-brand .h1 em,.is-brand .hero em{color:var(--ink)}
+.lead{grid-column:1/-1;font-size:var(--t-body);font-weight:500;line-height:1.6;color:#4A4544}
+.is-brand .lead{color:rgba(255,255,255,.92)}
+.spacer{grid-column:1/-1;height:24px}
+
+/* ── Cell component (grid tile) ────────── */
+.cell{background:var(--paper);border:3px solid var(--line);border-radius:var(--r);padding:36px 34px;
+  display:flex;flex-direction:column;gap:14px;min-width:0}
+.is-tint .cell{border-color:transparent}
+.cell.fill{background:var(--brand);border-color:var(--brand);color:#fff}
+.cell.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.cell .k{font-size:24px;font-weight:800;color:var(--brand);letter-spacing:.04em}
+.cell.fill .k,.cell.dark .k{color:rgba(255,255,255,.75)}
+.cell .v{font-size:40px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.cell .d{font-size:27px;font-weight:500;line-height:1.55;color:#5B5553}
+.cell.fill .d,.cell.dark .d{color:rgba(255,255,255,.85)}
+.cell .num{font-size:96px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--brand);font-variant-numeric:tabular-nums}
+.cell.fill .num{color:#fff}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}
+.s5{grid-column:span 5}.s4{grid-column:span 4}
+
+/* ── Timeline row component ────────────── */
+.tl{grid-column:1/-1;display:grid;grid-template-columns:230px 1fr;column-gap:36px;padding:34px 0;border-top:3px solid var(--line)}
+.tl:last-child{border-bottom:3px solid var(--line)}
+.tl .y{font-size:56px;font-weight:900;color:var(--brand);letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.tl .y small{display:block;font-size:24px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:8px}
+.tl .t{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.tl .d{font-size:28px;font-weight:500;line-height:1.55;color:#5B5553;margin-top:10px}
+
+/* ── Decorative cover mark ─────────────── */
+.mark{position:absolute;right:-140px;bottom:-160px;width:640px;height:640px;border-radius:50%;
+  border:56px solid rgba(255,255,255,.14);pointer-events:none}
+.mark.inner{right:40px;bottom:40px;width:260px;height:260px;border-width:40px;border-color:rgba(255,255,255,.22)}
+.mark.red{border-color:rgba(229,50,45,.10)}
+.vs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.vs .cell .v{font-size:44px}
+.list{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:28px;font-weight:600;line-height:1.45}
+.list li::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;margin:0 14px 4px 0;opacity:.6}
+.kw{display:flex;flex-wrap:wrap;gap:14px}
+.kw span{padding:12px 24px;border-radius:999px;border:3px solid rgba(255,255,255,.6);font-size:26px;font-weight:700}
+.is-brand .hero em{color:#E3D3FF}
+.chk{grid-column:1/-1;list-style:none;display:flex;flex-direction:column;gap:22px}
+.chk li{display:flex;gap:24px;align-items:center;font-size:42px;font-weight:800;letter-spacing:-.02em;padding:26px 34px;border-radius:24px;background:rgba(255,255,255,.12)}
+.chk li b{flex:none;width:52px;height:52px;border-radius:14px;background:#fff;color:var(--brand);display:grid;place-items:center;font-size:34px}
+.rt{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:4px solid var(--ink)}
+.rt div{padding:30px 22px;border-bottom:3px solid var(--line);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.rt .h{font-size:24px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.rt .big{font-size:52px;font-weight:900;color:var(--brand);letter-spacing:-.03em}
+.rt .lab{font-size:30px;font-weight:800}
+.rt .lab small{display:block;font-size:24px;color:var(--muted);font-weight:700;margin-top:6px}
+
+/* ── Photo background cards ─────────── */
+.card.is-photo{background:#1A1230;color:#fff}
+.is-photo .bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;filter:brightness(1.08) saturate(1.05)}
+.is-photo .bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(26,16,44,.30) 0%,rgba(26,16,44,.42) 30%,rgba(26,16,44,.86) 62%,rgba(26,16,44,.94) 100%)}
+.is-photo.top .bg::after{background:linear-gradient(180deg,rgba(26,16,44,.88) 0%,rgba(26,16,44,.62) 45%,rgba(26,16,44,.15) 75%,rgba(26,16,44,.55) 100%)}
+.is-photo>.c-head,.is-photo>.c-body,.is-photo>.c-foot{position:relative;z-index:1}
+.is-photo .c-body{align-content:end;padding-bottom:12px}
+.is-photo.top .c-body{align-content:start;padding-top:40px}
+.is-photo .c-head,.is-photo .c-page{color:rgba(255,255,255,.88)}
+.is-photo .c-series i{background:#E3D3FF}
+.is-photo .c-foot{color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.28)}
+.is-photo .chip{background:#E3D3FF;color:#1A1230}
+.is-photo .chip.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}
+.is-photo .h1,.is-photo .hero{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.is-photo .h1 em,.is-photo .hero em{color:#E3D3FF}
+.is-photo .lead{color:rgba(255,255,255,.92)}
+.is-photo .cell{background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(16px)}
+.is-photo .cell .k{color:#E3D3FF}
+.is-photo .cell .d{color:rgba(255,255,255,.82)}
+.is-photo .cell .num{color:#fff}
+.is-photo .cell.fill{background:rgba(116,84,176,.9);border-color:rgba(191,240,220,.35)}
+.is-photo .cell.fill .k{color:rgba(255,255,255,.8)}
+.is-photo .cell.dark{background:rgba(0,0,0,.5);border-color:rgba(255,255,255,.18)}
+.is-photo .chk li{background:rgba(255,255,255,.14);backdrop-filter:blur(16px)}
+.sched{grid-column:1/-1;display:flex;flex-direction:column;gap:12px}
+.sched div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:22px 30px;border-radius:22px;
+  background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.2);backdrop-filter:blur(16px)}
+.sched b{font-size:36px;font-weight:800;letter-spacing:-.02em}
+.sched span{font-size:28px;font-weight:700;color:#E3D3FF;font-variant-numeric:tabular-nums;text-align:right}
+.sched small{display:block;font-size:22px;font-weight:600;color:rgba(255,255,255,.75);margin-top:4px}
+</style>
+</head>
+<body>
+<section class="card is-photo top" id="dr-1">
+  <div class="bg" style="background-image:url(photos/dry/bg1.jpg)"></div>
+  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 뷰티 · 겨울 보습 루틴</span><span class="c-page">01 / 05</span></header>
+  <div class="c-body">
+    <span class="chip">BEAUTY TIP</span>
+    <div class="spacer"></div>
+    <h1 class="hero">겨울 건조 피부<br><em>3단계로</em><br>끝내기</h1>
+    <div class="spacer"></div>
+    <p class="lead s8">세안 · 보습 · 자외선 차단<br>많이 바르기보다 기본 지키기</p>
+  </div>
+  <footer class="c-foot"><span>미니멀 스킨케어 루틴</span><span>뷰티 꿀팁</span></footer>
+</section>
+
+<section class="card is-photo" id="dr-2">
+  <div class="bg" style="background-image:url(photos/dry/bg2.jpg)"></div>
+  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 뷰티 · 겨울 보습 루틴</span><span class="c-page">02 / 05</span></header>
+  <div class="c-body">
+    <span class="chip ghost">STEP 1</span>
+    <h2 class="h1">세안은<br><em>순하고 짧게</em></h2>
+    <div class="spacer"></div>
+    <div class="cell s6"><span class="k">물 온도</span><span class="v">뜨거운 물 X<br>미지근한 물 O</span></div>
+    <div class="cell s6"><span class="k">세안제</span><span class="v">향이 강하지 않은 순한 제품</span></div>
+    <div class="cell fill s6"><span class="k">샤워 시간</span><span class="num">10<span style="font-size:44px">분 안쪽</span></span></div>
+    <div class="cell s6"><span class="k">물기</span><span class="v">문지르지 말고 톡톡</span></div>
+  </div>
+  <footer class="c-foot"><span>유분까지 씻겨 나가지 않게</span><span>뷰티 꿀팁</span></footer>
+</section>
+
+<section class="card is-photo" id="dr-3">
+  <div class="bg" style="background-image:url(photos/dry/bg3.jpg)"></div>
+  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 뷰티 · 겨울 보습 루틴</span><span class="c-page">03 / 05</span></header>
+  <div class="c-body">
+    <span class="chip">STEP 2</span>
+    <h2 class="h1">보습은<br><em>씻자마자 바로</em></h2>
+    <div class="spacer"></div>
+    <div class="cell fill s12"><span class="k">핵심</span><span class="v">세안 직후 바로 바르기</span><span class="d">피부에 남은 수분을 가둬 줘요</span></div>
+    <div class="cell s6"><span class="k">제형</span><span class="v">로션보다 꾸덕한 크림</span></div>
+    <div class="cell s6"><span class="k">입술 · 손</span><span class="v">립밤 · 핸드크림 수시로</span></div>
+  </div>
+  <footer class="c-foot"><span>크림 하나를 충분히</span><span>뷰티 꿀팁</span></footer>
+</section>
+
+<section class="card is-photo" id="dr-4">
+  <div class="bg" style="background-image:url(photos/dry/bg4.jpg)"></div>
+  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 뷰티 · 겨울 보습 루틴</span><span class="c-page">04 / 05</span></header>
+  <div class="c-body">
+    <span class="chip ghost">STEP 3</span>
+    <h2 class="h1">겨울에도<br><em>자외선 차단</em></h2>
+    <div class="spacer"></div>
+    <div class="cell s12"><span class="k">흐린 날 · 눈 오는 날</span><span class="v">자외선은 여전히 있어요</span></div>
+    <div class="cell fill s12"><span class="k">특히 주의</span><span class="v">눈은 햇빛을 반사해요</span><span class="d">스키장 · 눈길 오래 걷는 날</span></div>
+    <div class="cell s12"><span class="k">순서</span><span class="v">보습 크림 → 선크림</span></div>
+  </div>
+  <footer class="c-foot"><span>선크림까지 바르면 루틴 끝</span><span>뷰티 꿀팁</span></footer>
+</section>
+
+<section class="card is-photo" id="dr-5">
+  <div class="bg" style="background-image:url(photos/dry/bg5.jpg)"></div>
+  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 뷰티 · 겨울 보습 루틴</span><span class="c-page">05 / 05</span></header>
+  <div class="c-body">
+    <span class="chip">HABIT</span>
+    <h2 class="h1">생활 속<br><em>건조 피부 습관</em></h2>
+    <div class="spacer"></div>
+    <ul class="chk">
+      <li><b>1</b>잘 때 가습기 틀어 두기</li>
+      <li><b>2</b>외출할 땐 장갑 챙기기</li>
+      <li><b>3</b>난방 바람 직접 쐬지 않기</li>
+      <li><b>4</b>각질은 세게 문지르지 않기</li>
+    </ul>
+  </div>
+  <footer class="c-foot"><span>증상이 심하면 피부과 전문의와 상담</span><span>뷰티 꿀팁</span></footer>
+</section>
+</body>
+</html>
