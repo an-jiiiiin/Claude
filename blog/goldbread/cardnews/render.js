@@ -1,4 +1,4 @@
-// node render.js cards-goldbread.html → png/gb-1.png … gb-5.png (1080×1350)
+// node render.js cards-goldbread.html → png/gb-1.png … gb-5.png (1080×1080)
 const { chromium } = require('playwright');
 const path = require('path');
 (async () => {

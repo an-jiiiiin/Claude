@@ -10,7 +10,7 @@ i = 1
 SHOW = [1]
 caps = [cap for _, cap in p["images"]]
 cards = "".join(
-    f'<figure class="cn"><img src="cardnews/png/gb-{n}.png" alt="카드뉴스 {n}: {html.escape(caps[n-1])}" width="1080" height="1350" loading="lazy">'
+    f'<figure class="cn"><img src="cardnews/png/gb-{n}.png" alt="카드뉴스 {n}: {html.escape(caps[n-1])}" width="1080" height="1080" loading="lazy">'
     f'<figcaption><b>{n}</b> {html.escape(caps[n-1])}</figcaption></figure>' for n in range(1, 6))
 panel = f'''
 <section class="panel" id="panel-ep1" data-ep="ep1">
@@ -90,7 +90,7 @@ header.top p{{margin:6px 0 0;color:var(--muted)}}
 .hint{{font-size:12px;color:var(--muted)}}
 .cn-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}}
 .cn{{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}}
-.cn img{{width:100%;height:auto;aspect-ratio:4/5;border-radius:8px;border:1px solid var(--line);display:block;max-width:100%}}
+.cn img{{width:100%;height:auto;aspect-ratio:1/1;border-radius:8px;border:1px solid var(--line);display:block;max-width:100%}}
 .cn figcaption{{font-size:12px;line-height:1.4;color:var(--muted)}}
 .cn figcaption b{{color:var(--brand)}}
 .rv-list{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}
@@ -119,6 +119,7 @@ header.top p{{margin:6px 0 0;color:var(--muted)}}
     <ul>
       <li>'서식 포함 복사'는 PC 네이버 블로그 에디터에서 서식이 가장 잘 유지돼요. 모바일 앱은 굵기·색 일부가 빠질 수 있어요.</li>
       <li>점선 박스는 사진 넣는 자리예요. 같은 번호의 카드뉴스로 바꿔 넣으면 돼요.</li>
+      <li>카드뉴스는 1080×1080 정사각형이라 네이버 모바일 목록 썸네일(정사각형)에서도 잘리지 않아요. 1번 카드를 대표 사진으로 지정하세요.</li>
       <li>카드뉴스 배경은 Wikimedia Commons의 CC 라이선스 사진이에요. 골드브래드 제품 사진이 아니라 분위기용 빵 사진이에요. 본문 맨 아래 출처 표기는 지우지 마세요.</li>
       <li>실제 제품 사진은 공식몰 상세 이미지가 저작물이라 넣지 않았어요. 넣고 싶다면 골드브래드에 사용 허락을 받거나 직접 찍은 사진을 쓰세요.</li>
       <li>가격 · 배송비는 2026년 12월 21일 공식몰 기준이에요. 일부 상품은 품절 표시가 있었으니 올리기 전에 한 번 더 확인해 주세요.</li>
