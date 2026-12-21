@@ -1,4 +1,4 @@
-"""Turn the light markup in posts/src/goldbread.txt into Naver-paste-ready HTML.
+"""Turn the light markup in posts/src/*.txt (SRC order) into Naver-paste-ready HTML.
 
 Every style is inline so it survives a copy/paste into the Naver SmartEditor.
 Brand colours live in BRAND below; change them once and rebuild.
@@ -119,10 +119,20 @@ def build(src: Path):
         elif line.startswith("## "):
             t = line[3:]
             out.append(
-                f'<p style="margin:0;text-align:center;font-size:21px;font-weight:800;line-height:1.6;color:{BRAND["ink"]};{FONT}">'
-                f'<span style="border-bottom:4px solid {BRAND["main"]};padding-bottom:2px;">{inline(t)}</span></p>'
+                f'<p style="margin:0;text-align:center;font-size:19px;font-weight:800;line-height:1.6;color:{BRAND["main"]};{FONT}">'
+                f'{inline(t)}</p>'
             )
             plain.append(f"■ {t}")
+        elif line == "---":
+            out.append(f'<hr style="margin:20px auto;width:60px;border:0;border-top:2px solid {BRAND["main"]};">')
+            plain.append("―――")
+        elif line.startswith("STICKER"):
+            t = line[7:].strip() or "분위기에 맞는 스티커"
+            out.append(
+                f'<p style="margin:6px 0;text-align:center;font-size:13px;color:{BRAND["sub"]};{FONT}">'
+                f'<span style="border:1px dashed {BRAND["main"]};border-radius:999px;padding:4px 12px;">🙂 스티커 넣는 자리 · {html.escape(t)}</span></p>'
+            )
+            plain.append(f"[🙂 스티커 : {t}]")
         elif line.startswith("QUOTE "):
             t = line[6:].replace("\\n", "\n")
             body = "<br>".join(html.escape(x) for x in t.split("\n"))
@@ -161,7 +171,7 @@ def build(src: Path):
     flush_info()
 
     body_plain = "\n".join(
-        x for x in plain if not x.startswith("[📷") and not x.startswith("#") and "http" not in x
+        x for x in plain if not x.startswith("[📷") and not x.startswith("[🙂") and x != "―――" and not x.startswith("#") and "http" not in x
     )
     count_with_spaces = len(body_plain.replace("\n", ""))
     count_no_spaces = len(re.sub(r"\s", "", body_plain))
@@ -175,11 +185,17 @@ def build(src: Path):
     }
 
 
+SRC = ["goldbread", "oven-vs-proofer", "oven-compare", "why-proofer", "stollen"]
+
 if __name__ == "__main__":
-    p = build(ROOT / "src" / "goldbread.txt")
-    (ROOT / "post.html").write_text(
-        f'<!doctype html><meta charset="utf-8"><title>{html.escape(p["title"])}</title>'
-        f'<h1 style="font-size:22px;{FONT}">{html.escape(p["title"])}</h1>{p["html"]}', encoding="utf-8")
-    (ROOT / "post.txt").write_text(p["plain"], encoding="utf-8")
-    (ROOT / "post.json").write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
-    print(f"{p['chars']} chars (공백 포함) / {p['chars_nospace']} (공백 제외), {len(p['images'])} images")
+    posts = []
+    for name in SRC:
+        p = build(ROOT / "src" / f"{name}.txt")
+        p["slug"] = name
+        posts.append(p)
+        (ROOT / f"{name}.html").write_text(
+            f'<!doctype html><meta charset="utf-8"><title>{html.escape(p["title"])}</title>'
+            f'<h1 style="font-size:22px;{FONT}">{html.escape(p["title"])}</h1>{p["html"]}', encoding="utf-8")
+        (ROOT / f"{name}.txt").write_text(p["plain"], encoding="utf-8")
+        print(f"{name}: {p['chars']} chars (공백 포함) / {p['chars_nospace']} (공백 제외), {len(p['images'])} images")
+    (ROOT / "posts.json").write_text(json.dumps(posts, ensure_ascii=False), encoding="utf-8")

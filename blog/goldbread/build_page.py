@@ -1,43 +1,54 @@
-"""Assemble index.html from posts/post.json + cardnews/png (골드오븐 · 골드발효기 원고 작업 페이지)."""
+"""Assemble index.html from posts/posts.json + cardnews/png (일리의 잡학다식 베이킹 시리즈 5편 원고 작업 페이지)."""
 import html
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-p = json.loads((ROOT / "posts" / "post.json").read_text(encoding="utf-8"))
-posts = [p]
-i = 1
-SHOW = [1]
-caps = [cap for _, cap in p["images"]]
-cards = "".join(
-    f'<figure class="cn"><img src="cardnews/png/gb-{n}.png" alt="카드뉴스 {n}: {html.escape(caps[n-1])}" width="1080" height="1080" loading="lazy">'
-    f'<figcaption><b>{n}</b> {html.escape(caps[n-1])}</figcaption></figure>' for n in range(1, 6))
-panel = f'''
-<section class="panel" id="panel-ep1" data-ep="ep1">
+posts = json.loads((ROOT / "posts" / "posts.json").read_text(encoding="utf-8"))
+META = {  # slug -> (탭 번호, 탭 제목, 카드 접두어)
+    "goldbread": ("1편", "골드오븐 · 골드발효기", "gb"),
+    "oven-vs-proofer": ("2편", "오븐 vs 발효기 차이", "ov"),
+    "oven-compare": ("3편", "업소용 오븐 4종 비교", "cm"),
+    "why-proofer": ("4편", "발효기 · 소금빵 · 머랭롤", "pf"),
+    "stollen": ("5편", "슈톨렌 만들기", "st"),
+}
+tabs, panels, data = [], [], {}
+for i, p in enumerate(posts):
+    n, tname, pre = META[p["slug"]]
+    ep = p["slug"]
+    caps = [cap for _, cap in p["images"]]
+    cards = "".join(
+        f'<figure class="cn"><img src="cardnews/png/{pre}-{k}.png" alt="카드뉴스 {k}: {html.escape(caps[k-1])}" width="1080" height="1080" loading="lazy">'
+        f'<figcaption><b>{k}</b> {html.escape(caps[k-1])}</figcaption></figure>' for k in range(1, len(caps) + 1))
+    tabs.append(f'<a class="tab" href="#{ep}" data-ep="{ep}"><span class="tab-n">{n}</span><span class="tab-t">{tname}</span></a>')
+    panels.append(f'''
+<section class="panel" id="panel-{ep}" data-ep="{ep}" hidden>
   <div class="meta">
     <span class="pill">공백 포함 {p["chars"]:,}자</span>
     <span class="pill">공백 제외 {p["chars_nospace"]:,}자</span>
-    <span class="pill">카드뉴스 5장</span>
+    <span class="pill">카드뉴스 {len(caps)}장</span>
   </div>
   <div class="block">
-    <div class="block-head"><h2>제목</h2><button class="btn ghost" data-copy="title" data-i="0">제목 복사</button></div>
+    <div class="block-head"><h2>제목</h2><button class="btn ghost" data-copy="title" data-i="{i}">제목 복사</button></div>
     <p class="post-title">{html.escape(p["title"])}</p>
   </div>
   <div class="block">
     <div class="block-head"><h2>본문</h2>
-      <div class="btns"><button class="btn" data-copy="rich" data-i="0">서식 포함 복사</button>
-      <button class="btn ghost" data-copy="plain" data-i="0">텍스트만 복사</button></div>
+      <div class="btns"><button class="btn" data-copy="rich" data-i="{i}">서식 포함 복사</button>
+      <button class="btn ghost" data-copy="plain" data-i="{i}">텍스트만 복사</button></div>
     </div>
-    <div class="paper"><div class="post" id="post-0">{p["html"]}</div></div>
+    <div class="paper"><div class="post" id="post-{i}">{p["html"]}</div></div>
   </div>
   <div class="block"><div class="block-head"><h2>카드뉴스</h2><span class="hint">이미지를 길게 눌러 저장하세요</span></div>
   <div class="cn-grid">{cards}</div></div>
-</section>'''
-DATA = json.dumps({"0": {"title": p["title"], "plain": p["plain"]}}, ensure_ascii=False)
+</section>''')
+    data[str(i)] = {"title": p["title"], "plain": p["plain"]}
+panel = '<nav class="tabs" aria-label="원고 회차">' + "".join(tabs) + "</nav>" + "".join(panels)
+DATA = json.dumps(data, ensure_ascii=False)
 REV = "[]"
 page = f'''<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>골드오븐 · 골드발효기 블로그 원고</title>
-<meta name="claude:search" content="네이버 블로그에 붙여 넣을 골드오븐·골드발효기 리뷰 원고 작업 페이지예요. 제목·본문을 서식 포함 또는 텍스트로 복사하고, 금색 톤의 실사 배경 카드뉴스 5장을 저장할 수 있어요. 블로그 원고, 카드뉴스, 베이킹 장비 정리 글.">
+<title>일리의 잡학다식 · 베이킹 시리즈 원고 5편</title>
+<meta name="claude:search" content="네이버 블로그에 붙여 넣을 베이킹 시리즈 원고 5편 작업 페이지예요. 골드오븐·골드발효기, 오븐과 발효기 차이, 업소용 오븐 비교, 발효기와 소금빵·머랭롤, 슈톨렌 만들기. 제목·본문 복사와 회차별 카드뉴스 5장 저장. 블로그 원고, 카드뉴스, 베이킹 장비 정리 글.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: 한 열 작업대 — 상단 회차 탭, 아래로 제목 · 본문(블로그 미리보기) · 카드뉴스 그리드 */
@@ -63,7 +74,7 @@ body{{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15p
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 header.top h1{{margin:0;font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:-.02em;text-wrap:balance}}
 header.top h1 b{{color:var(--brand)}}
-header.top p{{margin:6px 0 0;color:var(--muted)}}
+header.top p{{margin:6px 0 0;color:var(--muted);text-wrap:pretty}}
 .tabs{{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:22px 0 18px}}
 .tab{{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);
   background:var(--surface);color:var(--fg);text-decoration:none;min-width:0}}
@@ -110,8 +121,8 @@ header.top p{{margin:6px 0 0;color:var(--muted)}}
 </style>
 <div class="wrap">
   <header class="top">
-    <h1><b>일리의 잡학다식</b> 골드오븐 · 골드발효기 원고</h1>
-    <p>네이버 블로그 붙여 넣기용 · 본문 + 카드뉴스 5장</p>
+    <h1><b>일리의 잡학다식</b> 베이킹 시리즈 원고</h1>
+    <p>네이버 블로그 붙여 넣기용 · 5편 · 편마다 본문 + 카드뉴스 5장</p>
   </header>
   {{panel}}
   <aside class="notes">
@@ -120,11 +131,16 @@ header.top p{{margin:6px 0 0;color:var(--muted)}}
       <li>'서식 포함 복사'는 PC 네이버 블로그 에디터에서 서식이 가장 잘 유지돼요. 모바일 앱은 굵기·색 일부가 빠질 수 있어요.</li>
       <li>점선 박스는 사진 넣는 자리예요. 같은 번호의 카드뉴스로 바꿔 넣으면 돼요.</li>
       <li>카드뉴스는 1080×1080 정사각형이라 네이버 모바일 목록 썸네일(정사각형)에서도 잘리지 않아요. 1번 카드를 대표 사진으로 지정하세요.</li>
-      <li>카드뉴스 배경은 Wikimedia Commons의 CC 라이선스 사진이에요. 골드브래드 제품 사진이 아니라 분위기용 빵 사진이에요. 본문 맨 아래 출처 표기는 지우지 마세요.</li>
-      <li>1~3번 카드의 제품 사진은 골드브래드 공식몰(우녹스몰) 대표 이미지예요. 쇼핑몰 저작물이라 블로그에 올리기 전에 골드브래드에 사용 허락을 받는 걸 권해요. 카드에서는 작은 글씨를 뺐고, 출처는 본문 맨 아래 "제품 사진 : 골드브래드 공식몰"로 남겨 두었어요.</li>
+      <li>카드뉴스 배경은 Wikimedia Commons의 CC 라이선스 사진이에요. 편마다 본문 맨 아래 출처를 달아 두었어요. 골드브래드 제품 사진이 아니라 분위기용 빵 사진이에요. 본문 맨 아래 출처 표기는 지우지 마세요.</li>
+      <li>1편 1~3번 카드 등 제품 사진은 골드브래드 공식몰(우녹스몰) 대표 이미지예요. 쇼핑몰 저작물이라 블로그에 올리기 전에 골드브래드에 사용 허락을 받는 걸 권해요. 카드에서는 작은 글씨를 뺐고, 출처는 본문 맨 아래 "제품 사진 : 골드브래드 공식몰"로 남겨 두었어요.</li>
       <li>가격 · 배송비는 2026년 12월 21일 공식몰 기준이에요. 일부 상품은 품절 표시가 있었으니 올리기 전에 한 번 더 확인해 주세요.</li>
       <li>2차 발효 30~38℃ · 75~85%는 일반 제빵 기준이에요. 제품 설정 범위는 설명서 기준으로 확인해 주세요.</li>
       <li>납품 규모(대수 · 거래처 수)는 공개 자료가 없어 넣지 않았어요. 수상은 우녹스 브랜드로 받은 2016 한국소비자만족지수 1위예요.</li>
+      <li>🙂 점선 알약 모양은 스티커 넣는 자리예요. 네이버 에디터 스티커로 바꿔 넣고 지워 주세요. 링크 박스는 URL을 붙여 넣으면 링크 카드(OG)로 바뀌어요.</li>
+      <li>3편 오븐 비교 : 가격은 2026년 12월 21일 우녹스몰 기준이에요. 우녹스 베이커럭스 최고 온도와 스메그 ALFA43 국내 판매가는 확인하지 못해서 본문에 "확인 필요"로 적어 두었어요.</li>
+      <li>올려 두신 1편 글의 "현금구매 최대 75만 원 할인"은 공식 자료로 확인하지 못해서, 새 글에는 '현금구매(회원) 특가 메뉴가 있다'는 사실만 넣었어요.</li>
+      <li>4편 · 5편 레시피의 온도 · 시간 · 배합은 일반적인 기준값이에요. 직접 구워 본 결과로 숫자를 다듬어 주세요.</li>
+      <li>머랭롤은 쓸 수 있는 CC 사진을 구하지 못해서 4편 5번 카드는 반죽 사진 배경이에요. 직접 찍은 사진이 있으면 바꿔 주세요.</li>
     </ul>
   </aside>
 </div>
@@ -132,7 +148,7 @@ header.top p{{margin:6px 0 0;color:var(--muted)}}
 '''.replace("{panel}", panel) + '''
 <script>
 const DATA = ''' + DATA + ''';
-const FIRST = "ep1";
+const FIRST = "goldbread";
 const REV = ''' + REV + ''';
 const toast = document.getElementById("toast");
 let tt;
