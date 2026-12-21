@@ -161,6 +161,25 @@ body{background:#ccc;font-family:Pretendard,sans-serif;color:var(--ink);word-bre
 .sched div{padding:16px 26px}.sched b{font-size:30px}.sched span{font-size:26px}.sched small{font-size:19px}
 .chk{gap:16px}.chk li{font-size:36px;padding:20px 28px}
 .lead{font-size:28px}
+
+/* ── 검수 후 레이아웃: 머리·꼬리 없음, 사방 80px, 8px 배수 간격 ── */
+.card{--m:80px;grid-template-rows:1fr}
+.c-body{align-content:center!important;padding:0!important;row-gap:0}
+.stack{grid-column:1/-1;display:flex;flex-direction:column;gap:48px}
+.ttl{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.ttl .chip{margin:0}
+.ttl .hero{font-size:88px;line-height:1.12}
+.ttl .h1{font-size:72px;line-height:1.15}
+.row{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;height:360px;grid-template-rows:360px}
+.row .plate{width:360px;height:360px;aspect-ratio:auto;padding:32px;border-radius:32px}
+.cells{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:24px;height:100%}
+.cells .cell{padding:26px 28px;overflow:hidden;border-radius:24px;gap:10px;justify-content:space-between}
+.cells .cell .k{font-size:22px;letter-spacing:.02em}
+.cells .cell .v{font-size:30px;line-height:1.3}
+.cells .cell .num{font-size:68px;line-height:1}
+.cells .cell .num small{font-size:34px;font-weight:800;margin-left:4px}
+.cells .wide{grid-column:1/-1}
+.stack>.sched,.stack>.chk{margin:0}
 </style>
 <script>
 /* 제품 사진 파일이 없으면 빈 자리 표시로 바꿔 둡니다 */
@@ -170,85 +189,57 @@ addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.plate img').
 <body>
 <section class="card is-photo top" id="gb-1">
   <div class="bg" style="background-image:url(photos/bg1.jpg)"></div>
-  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 베이킹 장비</span><span class="c-page">01 / 05</span></header>
-  <div class="c-body"><div class="split">
-    <div class="txt">
-      <span class="chip">BAKING GEAR</span>
-      <h1 class="hero">골드오븐<br><em>골드발효기</em><br>총정리</h1>
-      <p class="lead">가격 · 스펙 · 사용법<br>구매 링크까지 한 번에</p>
+  <div class="c-body"><div class="stack">
+    <div class="ttl"><span class="chip">BAKING GEAR</span><h1 class="hero">골드오븐 · <em>골드발효기</em><br>총정리</h1></div>
+    <div class="row">
+      <div class="plate"><img src="photos/product/package.jpg" alt="골드오븐과 골드발효기 패키지"></div>
+      <div class="cells"><div class="cell fill"><span class="k">가격</span><span class="v">195만 원~</span></div><div class="cell"><span class="k">스펙</span><span class="v">300℃ 오븐<br>8단 발효기</span></div><div class="cell"><span class="k">사용법</span><span class="v">설치부터<br>발효까지</span></div><div class="cell"><span class="k">구매 링크</span><span class="v">모델별 9곳</span></div></div>
     </div>
-    <div class="plate"><img src="photos/product/package.jpg" alt="골드오븐과 골드발효기 패키지"><span class="tag">GOLDBREAD</span></div>
   </div></div>
-  <footer class="c-foot"><span>우녹스 공식 판매점 골드브래드</span><span>제품 사진 · 골드브래드</span></footer>
 </section>
 
 <section class="card is-photo" id="gb-2">
   <div class="bg" style="background-image:url(photos/bg2.jpg)"></div>
-  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 베이킹 장비</span><span class="c-page">02 / 05</span></header>
-  <div class="c-body"><div class="split">
-    <div class="txt">
-      <span class="chip ghost">GOLD OVEN</span>
-      <h2 class="h1">골드오븐<br><em>핵심 스펙</em></h2>
-      <div class="mini">
-        <div class="cell fill"><span class="k">최고 온도</span><span class="num">300<span style="font-size:32px">℃</span></span></div>
-        <div class="cell"><span class="k">굽기 모드</span><span class="num">8<span style="font-size:32px">가지</span></span></div>
-        <div class="cell"><span class="k">크기 (cm)</span><span class="v">59×69.5×59</span></div>
-        <div class="cell"><span class="k">협업</span><span class="v">이탈리아 EKA</span></div>
-      </div>
+  <div class="c-body"><div class="stack">
+    <div class="ttl"><span class="chip ghost">GOLD OVEN</span><h2 class="h1">골드오븐 <em>핵심 스펙</em></h2></div>
+    <div class="row">
+      <div class="plate"><img src="photos/product/oven.png" alt="골드오븐 제품 사진"></div>
+      <div class="cells"><div class="cell fill"><span class="k">최고 온도</span><span class="num">300<small>℃</small></span></div><div class="cell"><span class="k">굽기 모드</span><span class="num">8<small>가지</small></span></div><div class="cell"><span class="k">크기</span><span class="v">59 × 69.5<br>× 59cm</span></div><div class="cell"><span class="k">협업</span><span class="v">이탈리아<br>EKA</span></div></div>
     </div>
-    <div class="plate"><img src="photos/product/oven.png" alt="골드오븐 제품 사진"><span class="tag">GOLD OVEN</span></div>
   </div></div>
-  <footer class="c-foot"><span>멀티 컨벡션 · 디저트와 빵 모두</span><span>제품 사진 · 골드브래드</span></footer>
 </section>
 
 <section class="card is-photo" id="gb-3">
   <div class="bg" style="background-image:url(photos/bg3.jpg)"></div>
-  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 베이킹 장비</span><span class="c-page">03 / 05</span></header>
-  <div class="c-body"><div class="split">
-    <div class="txt">
-      <span class="chip">GOLD PROOFER</span>
-      <h2 class="h1">숨쉬는<br><em>골드발효기</em></h2>
-      <div class="mini">
-        <div class="cell fill" style="grid-column:1/-1"><span class="k">특출난 점</span><span class="v">오븐 브랜드별 전용 모델</span></div>
-        <div class="cell"><span class="k">제어</span><span class="v">온도·습도 따로</span></div>
-        <div class="cell"><span class="k">구조</span><span class="v">8단 · 공기 순환</span></div>
-      </div>
+  <div class="c-body"><div class="stack">
+    <div class="ttl"><span class="chip">GOLD PROOFER</span><h2 class="h1">숨쉬는 <em>골드발효기</em></h2></div>
+    <div class="row">
+      <div class="plate"><img src="photos/product/proofer.png" alt="골드발효기 제품 사진"></div>
+      <div class="cells"><div class="cell fill wide"><span class="k">특출난 점</span><span class="v">오븐 브랜드별 전용 모델<br><small style="font-size:22px;font-weight:600;opacity:.85">골드 · 우녹스 · 스메그 · 에카 · 지에라</small></span></div><div class="cell"><span class="k">제어</span><span class="v">온도 · 습도<br>따로 설정</span></div><div class="cell"><span class="k">구조</span><span class="v">8단<br>공기 순환</span></div></div>
     </div>
-    <div class="plate"><img src="photos/product/proofer.png" alt="골드발효기 제품 사진"></div>
   </div></div>
-  <footer class="c-foot"><span>골드 · 우녹스 · 스메그 · 에카 · 지에라</span><span>제품 사진 · 골드브래드</span></footer>
 </section>
 
 <section class="card is-photo" id="gb-4">
   <div class="bg" style="background-image:url(photos/bg4.jpg)"></div>
-  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 베이킹 장비</span><span class="c-page">04 / 05</span></header>
-  <div class="c-body">
-    <span class="chip ghost">PRICE</span>
-    <h2 class="h1">가격과 구성 <em>한눈에</em></h2>
-    <div class="sched">
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip ghost">PRICE</span><h2 class="h1">가격과 구성 <em>한눈에</em></h2></div><div class="sched">
       <div><b>골드오븐 단품</b><span>1,950,000원</span></div>
       <div><b>오븐 + 스텐받침대</b><span>1,960,000원</span></div>
       <div><b>골드발효기<small>골드 · 우녹스 · 스메그 · 에카 · 지에라 전용</small></b><span>각 1,650,000원</span></div>
       <div><b>오븐 + 발효기 패키지<small>팬 4장 · 마들렌팬 2장 · 세제 포함</small></b><span>3,600,000원</span></div>
-    </div>
+    </div></div>
   </div>
-  <footer class="c-foot"><span>2026.12.21 공식몰 기준</span><span>베이킹 장비</span></footer>
 </section>
 
 <section class="card is-photo soft" id="gb-5">
   <div class="bg" style="background-image:url(photos/bg5.jpg)"></div>
-  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 베이킹 장비</span><span class="c-page">05 / 05</span></header>
-  <div class="c-body">
-    <span class="chip">CHECK</span>
-    <h2 class="h1">사기 전에 <em>꼭 확인하기</em></h2>
-    <ul class="chk">
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip">CHECK</span><h2 class="h1">사기 전에 <em>꼭 확인하기</em></h2></div><ul class="chk">
       <li><b>1</b>설치할 곳 전기 용량</li>
       <li><b>2</b>내 오븐에 맞는 발효기 모델</li>
       <li><b>3</b>오븐류는 개봉하면 반품 불가</li>
       <li><b>4</b>지역 · 시간별 배송비</li>
-    </ul>
+    </ul></div>
   </div>
-  <footer class="c-foot"><span>고객센터 02-2677-5742</span><span>베이킹 장비</span></footer>
 </section>
 </body>
 </html>
