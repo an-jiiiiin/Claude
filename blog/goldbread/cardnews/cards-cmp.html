@@ -189,8 +189,9 @@ addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.plate img').
 /* ── 후속 편 전용 컴포넌트 ── */
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .duo figure{margin:0;display:flex;flex-direction:column;gap:16px}
-.duo .plate{height:340px;aspect-ratio:auto;padding:28px}
-.duo figcaption{font-size:30px;font-weight:800;text-align:center}
+.duo .plate{width:100%;height:340px;aspect-ratio:auto;padding:28px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.duo .plate img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.duo figcaption{align-self:center;font-size:30px;font-weight:800;text-align:center;padding:10px 26px;border-radius:999px;background:rgba(34,24,10,.78);backdrop-filter:blur(12px)}
 .duo figcaption em{font-style:normal;color:#F5C76B}
 .cmp{display:flex;flex-direction:column;gap:12px}
 .cmp div{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;
@@ -214,6 +215,11 @@ addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.plate img').
 .steps li small{display:block;font-size:21px;font-weight:600;color:rgba(255,255,255,.78);margin-top:2px}
 .note{font-size:24px;font-weight:700;color:#F5C76B;text-align:center}
 .lead{max-width:none}
+.card.is-cream .bg{background:
+  radial-gradient(circle at 78% 22%,rgba(255,244,222,.34) 0 120px,transparent 260px),
+  radial-gradient(circle at 18% 82%,rgba(245,199,107,.30) 0 90px,transparent 240px),
+  radial-gradient(circle at 92% 88%,rgba(255,236,236,.22) 0 70px,transparent 200px),
+  linear-gradient(150deg,#5A3E16 0%,#3A2810 55%,#22180A 100%)!important}
 </style>
 </head>
 <body>

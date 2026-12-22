@@ -185,7 +185,7 @@ def build(src: Path):
     }
 
 
-SRC = ["goldbread", "oven-vs-proofer", "oven-compare", "why-proofer", "stollen"]
+SRC = ["goldbread", "oven-vs-proofer", "oven-compare", "why-proofer", "stollen", "meringue-roll"]
 
 if __name__ == "__main__":
     posts = []

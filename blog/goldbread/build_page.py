@@ -9,8 +9,9 @@ META = {  # slug -> (탭 번호, 탭 제목, 카드 접두어)
     "goldbread": ("1편", "골드오븐 · 골드발효기", "gb"),
     "oven-vs-proofer": ("2편", "오븐 vs 발효기 차이", "ov"),
     "oven-compare": ("3편", "업소용 오븐 4종 비교", "cm"),
-    "why-proofer": ("4편", "발효기 · 소금빵 · 머랭롤", "pf"),
+    "why-proofer": ("4편", "발효기 · 소금빵", "pf"),
     "stollen": ("5편", "슈톨렌 만들기", "st"),
+    "meringue-roll": ("6편", "머랭롤 만들기", "mr"),
 }
 tabs, panels, data = [], [], {}
 for i, p in enumerate(posts):
@@ -47,8 +48,8 @@ panel = '<nav class="tabs" aria-label="원고 회차">' + "".join(tabs) + "</nav
 DATA = json.dumps(data, ensure_ascii=False)
 REV = "[]"
 page = f'''<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>일리의 잡학다식 · 베이킹 시리즈 원고 5편</title>
-<meta name="claude:search" content="네이버 블로그에 붙여 넣을 베이킹 시리즈 원고 5편 작업 페이지예요. 골드오븐·골드발효기, 오븐과 발효기 차이, 업소용 오븐 비교, 발효기와 소금빵·머랭롤, 슈톨렌 만들기. 제목·본문 복사와 회차별 카드뉴스 5장 저장. 블로그 원고, 카드뉴스, 베이킹 장비 정리 글.">
+<title>일리의 잡학다식 · 베이킹 시리즈 원고 6편</title>
+<meta name="claude:search" content="네이버 블로그에 붙여 넣을 베이킹 시리즈 원고 6편 작업 페이지예요. 골드오븐·골드발효기, 오븐과 발효기 차이, 업소용 오븐 비교, 발효기와 소금빵, 슈톨렌 만들기, 머랭롤 만들기. 제목·본문 복사와 회차별 카드뉴스 5장 저장. 블로그 원고, 카드뉴스, 베이킹 장비 정리 글.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: 한 열 작업대 — 상단 회차 탭, 아래로 제목 · 본문(블로그 미리보기) · 카드뉴스 그리드 */
@@ -122,7 +123,7 @@ header.top p{{margin:6px 0 0;color:var(--muted);text-wrap:pretty}}
 <div class="wrap">
   <header class="top">
     <h1><b>일리의 잡학다식</b> 베이킹 시리즈 원고</h1>
-    <p>네이버 블로그 붙여 넣기용 · 5편 · 편마다 본문 + 카드뉴스 5장</p>
+    <p>네이버 블로그 붙여 넣기용 · 6편 · 편마다 본문 + 카드뉴스 5장</p>
   </header>
   {{panel}}
   <aside class="notes">
@@ -139,8 +140,8 @@ header.top p{{margin:6px 0 0;color:var(--muted);text-wrap:pretty}}
       <li>🙂 점선 알약 모양은 스티커 넣는 자리예요. 네이버 에디터 스티커로 바꿔 넣고 지워 주세요. 링크 박스는 URL을 붙여 넣으면 링크 카드(OG)로 바뀌어요.</li>
       <li>3편 오븐 비교 : 가격은 2026년 12월 21일 우녹스몰 기준이에요. 우녹스 베이커럭스 최고 온도와 스메그 ALFA43 국내 판매가는 확인하지 못해서 본문에 "확인 필요"로 적어 두었어요.</li>
       <li>올려 두신 1편 글의 "현금구매 최대 75만 원 할인"은 공식 자료로 확인하지 못해서, 새 글에는 '현금구매(회원) 특가 메뉴가 있다'는 사실만 넣었어요.</li>
-      <li>4편 · 5편 레시피의 온도 · 시간 · 배합은 일반적인 기준값이에요. 직접 구워 본 결과로 숫자를 다듬어 주세요.</li>
-      <li>머랭롤은 쓸 수 있는 CC 사진을 구하지 못해서 4편 5번 카드는 반죽 사진 배경이에요. 직접 찍은 사진이 있으면 바꿔 주세요.</li>
+      <li>4~6편 레시피의 온도 · 시간 · 배합은 일반적인 기준값이에요. 직접 구워 본 결과로 숫자를 다듬어 주세요.</li>
+      <li>6편 머랭롤은 쓸 수 있는 CC 사진을 구하지 못해서 카드 5장 모두 사진 없이 금빛 그라데이션 배경으로 만들었어요. 직접 구운 머랭롤 사진이 있으면 그걸로 바꾸는 걸 추천해요 (특히 1번 대표 사진).</li>
     </ul>
   </aside>
 </div>

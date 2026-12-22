@@ -1,6 +1,6 @@
-"""Write cards-<set>.html for the 4 follow-up posts, reusing the look of cards-goldbread.html.
+"""Write cards-<set>.html for the 5 follow-up posts, reusing the look of cards-goldbread.html.
 
-Run: python3 make_cards.py && for f in cards-ovp cards-cmp cards-prf cards-stl; do node render.js $f.html; done
+Run: python3 make_cards.py && for f in cards-ovp cards-cmp cards-prf cards-stl cards-mrg; do node render.js $f.html; done
 Every card is 1080x1080 (Naver mobile list thumbnails crop to a square).
 """
 import re
@@ -14,8 +14,9 @@ EXTRA = """<style>
 /* ── 후속 편 전용 컴포넌트 ── */
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .duo figure{margin:0;display:flex;flex-direction:column;gap:16px}
-.duo .plate{height:340px;aspect-ratio:auto;padding:28px}
-.duo figcaption{font-size:30px;font-weight:800;text-align:center}
+.duo .plate{width:100%;height:340px;aspect-ratio:auto;padding:28px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.duo .plate img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.duo figcaption{align-self:center;font-size:30px;font-weight:800;text-align:center;padding:10px 26px;border-radius:999px;background:rgba(34,24,10,.78);backdrop-filter:blur(12px)}
 .duo figcaption em{font-style:normal;color:#F5C76B}
 .cmp{display:flex;flex-direction:column;gap:12px}
 .cmp div{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;
@@ -39,13 +40,20 @@ EXTRA = """<style>
 .steps li small{display:block;font-size:21px;font-weight:600;color:rgba(255,255,255,.78);margin-top:2px}
 .note{font-size:24px;font-weight:700;color:#F5C76B;text-align:center}
 .lead{max-width:none}
+.card.is-cream .bg{background:
+  radial-gradient(circle at 78% 22%,rgba(255,244,222,.34) 0 120px,transparent 260px),
+  radial-gradient(circle at 18% 82%,rgba(245,199,107,.30) 0 90px,transparent 240px),
+  radial-gradient(circle at 92% 88%,rgba(255,236,236,.22) 0 70px,transparent 200px),
+  linear-gradient(150deg,#5A3E16 0%,#3A2810 55%,#22180A 100%)!important}
 </style>
 """
 
 
 def card(cid, bg, body, cls="", pos="center"):
-    return (f'<section class="card is-photo{cls}" id="{cid}">\n'
-            f'  <div class="bg" style="background-image:url(photos/{bg});background-position:{pos}"></div>\n'
+    style = f"background-image:url(photos/{bg});background-position:{pos}" if bg else ""
+    extra = "" if bg else " is-cream"
+    return (f'<section class="card is-photo{cls}{extra}" id="{cid}">\n'
+            f'  <div class="bg" style="{style}"></div>\n'
             f'  <div class="c-body"><div class="stack">{body}</div></div>\n</section>\n')
 
 
@@ -126,7 +134,7 @@ SETS = {
     ],
     "prf": [
         card("pf-1", "saltbread.jpg", ttl("HOME BAKING", "발효기<br><em>써야 하는 이유</em>", hero=True,
-                                           lead="+ 소금빵 · 머랭롤 만드는 법"), " top", "center 40%"),
+                                           lead="+ 소금빵 만드는 법"), " top", "center 40%"),
         card("pf-2", "dough-rise.jpg", ttl("WHY PROOFER", "발효기 <em>써야 하는 이유</em>", ghost=True)
              + row("proofer.png", "발효기", cell("레시피가 같아도", "발효가 다르면<br>다른 빵", fill=True, wide=True)
                    + cell("온도 고정", "계절 상관없이<br>같은 결과") + cell("습도 유지", "70~90%<br>겉 마름 방지"))),
@@ -139,10 +147,30 @@ SETS = {
                       ("분할 · 휴지", "8개 · 물방울 모양 · 15분"), ("성형", "25cm로 밀고 버터 넣어 말기"),
                       ("2차 발효", "30~32℃ · 75~80% · 30~40분"), ("굽기", "소금 올려 200~210℃ · 12~15분")], two=True)
              + '<p class="note">2차 발효는 32℃를 넘기지 마세요 · 버터가 녹아요</p>'),
-        card("pf-5", "bg5.jpg", ttl("BONUS", "머랭롤 <em>만드는 법</em>")
-             + ing([("흰자", "4개 (140g)"), ("설탕", "180g"), ("옥수수전분", "1작은술"), ("레몬즙", "1작은술")])
-             + steps([("뿔이 설 때까지 휘핑", "설탕은 3~4번 나눠서"), ("33×23cm 팬에 펴서 굽기", "170℃ 10분 → 150℃ 15분"),
-                      ("크림 · 과일 올려 말기", "냉장 1시간 휴지")]), " soft"),
+        card("pf-5", "loaves.jpg", ttl("CHECK", "소금빵 <em>실패 원인</em>", ghost=True)
+             + cmp([("증상", "원인", "이렇게"), ("안 부풀어요", "발효 온도 낮음", "1차 27℃ 확인"),
+                    ("버터가 흘러요", "2차 32℃ 초과", "30~32℃ 유지"), ("바닥이 안 바삭", "예열 부족", "200℃ 이상 예열"),
+                    ("겉이 말라요", "습도 부족", "75~80% 유지")]), " soft"),
+    ],
+    "mrg": [
+        card("mr-1", "", ttl("DESSERT", "머랭롤<br><em>만드는 법</em>", hero=True,
+                              lead="겉은 바삭 · 속은 쫀득 · 오븐 하나로"), " top"),
+        card("mr-2", "", ttl("INGREDIENTS", "머랭롤 <em>재료</em>", ghost=True)
+             + ing([("달걀흰자", "4개 (140g)"), ("설탕", "180g"), ("옥수수전분", "1작은술"), ("레몬즙", "1작은술"),
+                    ("생크림", "200ml"), ("크림용 설탕", "15g"), ("딸기 · 베리", "한 줌"), ("슈가파우더", "약간")])
+             + '<p class="note">33 × 23cm 팬 1장 분량</p>'),
+        card("mr-3", "", ttl("MERINGUE", "머랭 <em>치기</em>")
+             + steps([("볼 · 거품기 기름기 없이", "노른자 한 방울도 안 돼요"), ("거품이 나면 설탕 넣기", "3~4번 나눠서 천천히"),
+                      ("뿔이 꼿꼿 · 윤기 반짝", "볼을 뒤집어도 안 흘러요"), ("전분 · 레몬즙 섞기", "주걱으로 가볍게")])),
+        card("mr-4", "", ttl("BAKE &amp; ROLL", "굽고 <em>말기</em>", ghost=True)
+             + steps([("팬에 평평하게", "유산지 깔고 2cm 두께"), ("170℃ 10분", "겉면 말리기"),
+                      ("150℃ 15분", "살짝 노릇하면 OK"), ("5~10분 식히기", "완전히 식히면 부서져요"),
+                      ("뒤집어 크림 · 과일", "설탕 뿌린 유산지 위에"), ("돌돌 말아 냉장", "1시간 굳히기")], two=True)
+             + '<p class="note">표면 크랙은 정상 · 머랭롤 매력 포인트예요</p>'),
+        card("mr-5", "", ttl("CHECK", "머랭롤 <em>실패 원인</em>")
+             + cmp([("증상", "원인", "이렇게"), ("머랭이 안 서요", "기름기 · 노른자", "볼 깨끗이"),
+                    ("시럽이 새요", "설탕 덜 녹음", "나눠서 넣기"), ("말다가 부서져요", "너무 구움 · 식힘", "따뜻할 때 말기"),
+                    ("속이 질척해요", "덜 구움", "150℃ 5분 더")]), " soft"),
     ],
     "stl": [
         card("st-1", "stollen1.jpg", ttl("CHRISTMAS", "슈톨렌<br><em>만드는 법</em>", hero=True,

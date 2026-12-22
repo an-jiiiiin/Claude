@@ -189,8 +189,9 @@ addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.plate img').
 /* ── 후속 편 전용 컴포넌트 ── */
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .duo figure{margin:0;display:flex;flex-direction:column;gap:16px}
-.duo .plate{height:340px;aspect-ratio:auto;padding:28px}
-.duo figcaption{font-size:30px;font-weight:800;text-align:center}
+.duo .plate{width:100%;height:340px;aspect-ratio:auto;padding:28px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.duo .plate img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.duo figcaption{align-self:center;font-size:30px;font-weight:800;text-align:center;padding:10px 26px;border-radius:999px;background:rgba(34,24,10,.78);backdrop-filter:blur(12px)}
 .duo figcaption em{font-style:normal;color:#F5C76B}
 .cmp{display:flex;flex-direction:column;gap:12px}
 .cmp div{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;
@@ -214,12 +215,17 @@ addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.plate img').
 .steps li small{display:block;font-size:21px;font-weight:600;color:rgba(255,255,255,.78);margin-top:2px}
 .note{font-size:24px;font-weight:700;color:#F5C76B;text-align:center}
 .lead{max-width:none}
+.card.is-cream .bg{background:
+  radial-gradient(circle at 78% 22%,rgba(255,244,222,.34) 0 120px,transparent 260px),
+  radial-gradient(circle at 18% 82%,rgba(245,199,107,.30) 0 90px,transparent 240px),
+  radial-gradient(circle at 92% 88%,rgba(255,236,236,.22) 0 70px,transparent 200px),
+  linear-gradient(150deg,#5A3E16 0%,#3A2810 55%,#22180A 100%)!important}
 </style>
 </head>
 <body>
 <section class="card is-photo top" id="pf-1">
   <div class="bg" style="background-image:url(photos/saltbread.jpg);background-position:center 40%"></div>
-  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip">HOME BAKING</span><h1 class="hero">발효기<br><em>써야 하는 이유</em></h1><p class="lead">+ 소금빵 · 머랭롤 만드는 법</p></div></div></div>
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip">HOME BAKING</span><h1 class="hero">발효기<br><em>써야 하는 이유</em></h1><p class="lead">+ 소금빵 만드는 법</p></div></div></div>
 </section>
 <section class="card is-photo" id="pf-2">
   <div class="bg" style="background-image:url(photos/dough-rise.jpg);background-position:center"></div>
@@ -234,8 +240,8 @@ addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.plate img').
   <div class="c-body"><div class="stack"><div class="ttl"><span class="chip ghost">PROCESS</span><h2 class="h1">소금빵 <em>6단계</em></h2></div><ol class="steps two"><li><b>1</b><span>반죽<small>버터는 나중에 · 반죽 온도 26~27℃</small></span></li><li><b>2</b><span>1차 발효<small>27℃ · 75% · 50~60분</small></span></li><li><b>3</b><span>분할 · 휴지<small>8개 · 물방울 모양 · 15분</small></span></li><li><b>4</b><span>성형<small>25cm로 밀고 버터 넣어 말기</small></span></li><li><b>5</b><span>2차 발효<small>30~32℃ · 75~80% · 30~40분</small></span></li><li><b>6</b><span>굽기<small>소금 올려 200~210℃ · 12~15분</small></span></li></ol><p class="note">2차 발효는 32℃를 넘기지 마세요 · 버터가 녹아요</p></div></div>
 </section>
 <section class="card is-photo soft" id="pf-5">
-  <div class="bg" style="background-image:url(photos/bg5.jpg);background-position:center"></div>
-  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip">BONUS</span><h2 class="h1">머랭롤 <em>만드는 법</em></h2></div><div class="ing"><div><b>흰자</b><span>4개 (140g)</span></div><div><b>설탕</b><span>180g</span></div><div><b>옥수수전분</b><span>1작은술</span></div><div><b>레몬즙</b><span>1작은술</span></div></div><ol class="steps"><li><b>1</b><span>뿔이 설 때까지 휘핑<small>설탕은 3~4번 나눠서</small></span></li><li><b>2</b><span>33×23cm 팬에 펴서 굽기<small>170℃ 10분 → 150℃ 15분</small></span></li><li><b>3</b><span>크림 · 과일 올려 말기<small>냉장 1시간 휴지</small></span></li></ol></div></div>
+  <div class="bg" style="background-image:url(photos/loaves.jpg);background-position:center"></div>
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip ghost">CHECK</span><h2 class="h1">소금빵 <em>실패 원인</em></h2></div><div class="cmp"><div class="h"><b>증상</b><span>원인</span><span>이렇게</span></div><div class=""><b>안 부풀어요</b><span>발효 온도 낮음</span><span>1차 27℃ 확인</span></div><div class=""><b>버터가 흘러요</b><span>2차 32℃ 초과</span><span>30~32℃ 유지</span></div><div class=""><b>바닥이 안 바삭</b><span>예열 부족</span><span>200℃ 이상 예열</span></div><div class=""><b>겉이 말라요</b><span>습도 부족</span><span>75~80% 유지</span></div></div></div></div>
 </section>
 </body>
 </html>
