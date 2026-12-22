@@ -46,7 +46,7 @@ body{background:#ccc;font-family:Pretendard,sans-serif;color:var(--ink);word-bre
 .c-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;
   font-size:22px;font-weight:600;color:var(--muted);border-top:2px solid var(--line);padding-top:24px}
 .is-brand .c-foot{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.3)}
-.is-tint .c-foot{border-color:#EECACF}
+.is-tint .c-foot{border-color:#D6C9EE}
 
 .c-body{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);
   row-gap:var(--g);align-content:center}
@@ -132,7 +132,7 @@ body{background:#ccc;font-family:Pretendard,sans-serif;color:var(--ink);word-bre
 .is-photo .cell .k{color:#FFD3B5}
 .is-photo .cell .d{color:rgba(255,255,255,.82)}
 .is-photo .cell .num{color:#fff}
-.is-photo .cell.fill{background:rgba(178,58,72,.9);border-color:rgba(191,240,220,.35)}
+.is-photo .cell.fill{background:rgba(178,58,72,.92);border-color:rgba(255,211,181,.4)}
 .is-photo .cell.fill .k{color:rgba(255,255,255,.8)}
 .is-photo .cell.dark{background:rgba(0,0,0,.5);border-color:rgba(255,255,255,.18)}
 .is-photo .chk li{background:rgba(255,255,255,.14);backdrop-filter:blur(16px)}
@@ -142,74 +142,116 @@ body{background:#ccc;font-family:Pretendard,sans-serif;color:var(--ink);word-bre
 .sched b{font-size:36px;font-weight:800;letter-spacing:-.02em}
 .sched span{font-size:28px;font-weight:700;color:#FFD3B5;font-variant-numeric:tabular-nums;text-align:right}
 .sched small{display:block;font-size:22px;font-weight:600;color:rgba(255,255,255,.75);margin-top:4px}
+.is-photo.soft .bg{filter:blur(6px) brightness(1.05);transform:scale(1.06)}
+.cell .v small{display:block;font-size:26px;font-weight:600;opacity:.8;margin-top:6px}
+/* ── 정사각형 1080×1080 (네이버 모바일 썸네일 1:1 크롭 대응) ── */
+.card{height:1080px;--m:64px;--t-hero:96px;--t-h1:68px;--t-body:30px;--t-cap:24px}
+.is-photo .c-body{align-content:center;padding-bottom:0}
+.is-photo.top .c-body{align-content:center;padding-top:0}
+.split{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}
+.split .txt{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.plate{background:#fff;border-radius:32px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.45);aspect-ratio:1;display:grid;place-items:center;position:relative}
+.plate img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.plate .tag{position:absolute;left:18px;bottom:16px;font-size:20px;font-weight:800;color:#962E3B;background:#FBE9EA;padding:6px 14px;border-radius:999px}
+.plate.empty{background:rgba(255,255,255,.12);border:3px dashed rgba(255,255,255,.55);box-shadow:none}
+.plate.empty::after{content:"제품 사진";font-size:28px;font-weight:800;color:rgba(255,255,255,.8)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+.mini .cell{padding:22px 22px;gap:8px}
+.mini .cell .k{font-size:20px}.mini .cell .v{font-size:30px}.mini .cell .num{font-size:64px}
+.sched div{padding:16px 26px}.sched b{font-size:30px}.sched span{font-size:26px}.sched small{font-size:19px}
+.chk{gap:16px}.chk li{font-size:36px;padding:20px 28px}
+.lead{font-size:28px}
+
+/* ── 검수 후 레이아웃: 머리·꼬리 없음, 사방 80px, 8px 배수 간격 ── */
+.card{--m:80px;grid-template-rows:1fr}
+.c-body{align-content:center!important;padding:0!important;row-gap:0}
+.stack{grid-column:1/-1;display:flex;flex-direction:column;gap:48px}
+.ttl{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.ttl .chip{margin:0}
+.ttl .hero{font-size:88px;line-height:1.12}
+.ttl .h1{font-size:72px;line-height:1.15}
+.row{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;height:360px;grid-template-rows:360px}
+.row .plate{width:360px;height:360px;aspect-ratio:auto;padding:32px;border-radius:32px}
+.cells{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:24px;height:100%}
+.cells .cell{padding:24px 28px;overflow:hidden;border-radius:24px;gap:10px;justify-content:space-between}
+.cells .cell .k{font-size:22px;letter-spacing:.02em}
+.cells .cell .v{font-size:30px;line-height:1.3}
+.cells .cell .num{font-size:68px;line-height:1}
+.cells .cell .num small{font-size:34px;font-weight:800;margin-left:4px}
+.cells .wide{grid-column:1/-1}
+.stack>.sched,.stack>.chk{margin:0}
+</style>
+<script>
+/* 제품 사진 파일이 없으면 빈 자리 표시로 바꿔 둡니다 */
+addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.plate img').forEach(i=>{i.onerror=()=>{i.closest('.plate').classList.add('empty');i.remove()};if(i.complete&&!i.naturalWidth)i.onerror()}));
+</script>
+<style>
+/* ── 후속 편 전용 컴포넌트 ── */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.duo figure{margin:0;display:flex;flex-direction:column;gap:16px}
+.duo .plate{height:340px;aspect-ratio:auto;padding:28px}
+.duo figcaption{font-size:30px;font-weight:800;text-align:center}
+.duo figcaption em{font-style:normal;color:#FFD3B5}
+.cmp{display:flex;flex-direction:column;gap:12px}
+.cmp div{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;
+  padding:20px 28px;border-radius:22px;background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.2);backdrop-filter:blur(16px)}
+.cmp div.h{background:rgba(178,58,72,.92);border-color:rgba(255,211,181,.4)}
+.cmp b{font-size:26px;font-weight:800;color:#FFD3B5}
+.cmp div.h b,.cmp div.h span{color:#fff}
+.cmp span{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.cmp span small{display:block;font-size:20px;font-weight:600;color:rgba(255,255,255,.75);margin-top:4px}
+.ing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 24px}
+.ing div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 24px;border-radius:18px;
+  background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.2);backdrop-filter:blur(16px)}
+.ing b{font-size:28px;font-weight:700}
+.ing span{font-size:28px;font-weight:800;color:#FFD3B5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.steps li{display:flex;gap:20px;align-items:center;padding:18px 24px;border-radius:20px;
+  background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.2);backdrop-filter:blur(16px)}
+.steps li>b{flex:none;width:48px;height:48px;border-radius:14px;background:#FFD3B5;color:#2A0E12;display:grid;place-items:center;font-size:26px;font-weight:900}
+.steps li span{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.steps li small{display:block;font-size:21px;font-weight:600;color:rgba(255,255,255,.78);margin-top:2px}
+.note{font-size:24px;font-weight:700;color:#FFD3B5;text-align:center}
+.lead{max-width:none}
+</style>
+<style>
+/* ── 일상 · 뷰티 세트 공통 그리드 컴포넌트 ── */
+.plate.photo{padding:0;background-size:cover;background-position:center;overflow:hidden}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.grid2 .cell{padding:32px;border-radius:24px;gap:12px;min-width:0}
+.grid2 .cell .k{font-size:22px;letter-spacing:.02em}
+.grid2 .cell .v{font-size:34px;line-height:1.3}
+.grid2 .cell .d{font-size:22px;line-height:1.5}
+.grid2 .cell .num{font-size:72px;line-height:1}
+.grid2 .cell .num small{font-size:34px;font-weight:800;margin-left:4px}
+.grid2 .wide{grid-column:1/-1}
+.cmp.c3 div{grid-template-columns:248px minmax(0,1fr) 128px}
+.cmp.c3 span:last-child{text-align:right}
+.ttl .lead{font-size:30px;line-height:1.5;margin:0}
+.ttl .hero{font-size:88px}
 </style>
 </head>
 <body>
 <section class="card is-photo top" id="gf-1">
-  <div class="bg" style="background-image:url(photos/gift/bg1.jpg)"></div>
-  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 일상 · 연말 선물 추천</span><span class="c-page">01 / 05</span></header>
-  <div class="c-body">
-    <span class="chip">GIFT GUIDE</span>
-    <div class="spacer"></div>
-    <h1 class="hero">연말 선물<br>가격대별<br><em>추천 리스트</em></h1>
-    <div class="spacer"></div>
-    <p class="lead s8">3만 원 · 5만 원 이하<br>친구 · 동료 · 가족 선물 고르는 법</p>
-  </div>
-  <footer class="c-foot"><span>받으면 기분 좋은 센스템</span><span>일상 꿀팁</span></footer>
+  <div class="bg" style="background-image:url(photos/gift/bg1.jpg);background-position:center"></div>
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip">GIFT GUIDE</span><h1 class="hero">연말 선물<br><em>가격대별 추천</em></h1></div><div class="row"><div class="plate photo" style="background-image:url(photos/gift/bg2.jpg)"></div><div class="cells"><div class="cell fill"><span class="k">UNDER 3만</span><span class="v">가볍게<br>실용 소품</span></div><div class="cell "><span class="k">UNDER 5만</span><span class="v">향 선물<br>겨울 소품</span></div><div class="cell "><span class="k">FOR WHO</span><span class="v">받는 사람별<br>고르는 법</span></div><div class="cell "><span class="k">TIP</span><span class="v">포장 ·<br>손편지</span></div></div></div></div></div>
 </section>
-
 <section class="card is-photo" id="gf-2">
-  <div class="bg" style="background-image:url(photos/gift/bg2.jpg)"></div>
-  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 일상 · 연말 선물 추천</span><span class="c-page">02 / 05</span></header>
-  <div class="c-body">
-    <span class="chip ghost">UNDER 30,000</span>
-    <h2 class="h1"><em>3만 원 이하</em><br>가볍게 주기 좋은 선물</h2>
-    <div class="spacer"></div><div class="sched"><div><b>핸드크림 세트<small>겨울에 매일 쓰는 실용템</small></b><span>🧴</span></div><div><b>립밤 · 립오일<small>파우치에 쏙 미니 사이즈</small></b><span>💋</span></div><div><b>수면양말 · 니트양말<small>포근한 연말 감성</small></b><span>🧦</span></div><div><b>드립백 · 티백 세트<small>커피 좋아하는 동료에게</small></b><span>☕</span></div><div><b>미니 캔들<small>책상 위 작은 힐링템</small></b><span>🕯️</span></div></div>
-  </div>
-  <footer class="c-foot"><span>모임 · 동료 선물로 무난해요</span><span>일상 꿀팁</span></footer>
+  <div class="bg" style="background-image:url(photos/gift/bg2.jpg);background-position:center"></div>
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip ghost">UNDER 30,000</span><h2 class="h1">3만 원 이하 <em>가볍게</em></h2></div><ol class="steps"><li><b>1</b><span>핸드크림 세트<small>겨울에 매일 쓰는 실용템</small></span></li><li><b>2</b><span>립밤 · 립오일<small>파우치에 쏙 미니 사이즈</small></span></li><li><b>3</b><span>수면양말 · 니트양말<small>포근한 연말 감성</small></span></li><li><b>4</b><span>드립백 · 티백 세트<small>커피 좋아하는 동료에게</small></span></li><li><b>5</b><span>미니 캔들<small>책상 위 작은 힐링템</small></span></li></ol></div></div>
 </section>
-
 <section class="card is-photo" id="gf-3">
-  <div class="bg" style="background-image:url(photos/gift/bg3.jpg)"></div>
-  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 일상 · 연말 선물 추천</span><span class="c-page">03 / 05</span></header>
-  <div class="c-body">
-    <span class="chip">UNDER 50,000</span>
-    <h2 class="h1"><em>5만 원 이하</em><br>조금 더 마음 쓰고 싶을 때</h2>
-    <div class="spacer"></div><div class="sched"><div><b>디퓨저<small>집 분위기를 바꾸는 향 선물</small></b><span>🌿</span></div><div><b>텀블러<small>매일 손이 가는 실용템</small></b><span>🥤</span></div><div><b>머플러 · 장갑<small>겨울 내내 생각나는 선물</small></b><span>🧣</span></div><div><b>향수 미니어처 세트<small>여러 향을 골라 쓰는 재미</small></b><span>🌸</span></div><div><b>바디 기프트 세트<small>바디워시 + 로션 구성</small></b><span>🛁</span></div></div>
-  </div>
-  <footer class="c-foot"><span>색은 베이지 · 그레이 · 네이비가 안전</span><span>일상 꿀팁</span></footer>
+  <div class="bg" style="background-image:url(photos/gift/bg3.jpg);background-position:center"></div>
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip">UNDER 50,000</span><h2 class="h1">5만 원 이하 <em>마음 더</em></h2></div><ol class="steps"><li><b>1</b><span>디퓨저<small>집 분위기를 바꾸는 향 선물</small></span></li><li><b>2</b><span>텀블러<small>매일 손이 가는 실용템</small></span></li><li><b>3</b><span>머플러 · 장갑<small>베이지 · 그레이 · 네이비가 안전</small></span></li><li><b>4</b><span>향수 미니어처 세트<small>여러 향을 골라 쓰는 재미</small></span></li><li><b>5</b><span>바디 기프트 세트<small>바디워시 + 로션 구성</small></span></li></ol></div></div>
 </section>
-
 <section class="card is-photo" id="gf-4">
-  <div class="bg" style="background-image:url(photos/gift/bg4.jpg)"></div>
-  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 일상 · 연말 선물 추천</span><span class="c-page">04 / 05</span></header>
-  <div class="c-body">
-    <span class="chip ghost">FOR WHO</span>
-    <h2 class="h1">받는 사람별로<br><em>고르면 쉬워요</em></h2>
-    <div class="spacer"></div>
-    <div class="cell s6"><span class="k">친구</span><span class="v">뷰티템 · 향 선물</span></div>
-    <div class="cell s6"><span class="k">직장 동료</span><span class="v">커피 · 핸드크림</span></div>
-    <div class="cell fill s6"><span class="k">고마운 분</span><span class="v">머플러처럼 오래 쓰는 것</span></div>
-    <div class="cell s6"><span class="k">가족</span><span class="v">바디 세트 · 겨울 소품</span></div>
-  </div>
-  <footer class="c-foot"><span>동료 선물은 호불호 없는 실용템</span><span>일상 꿀팁</span></footer>
+  <div class="bg" style="background-image:url(photos/gift/bg4.jpg);background-position:center"></div>
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip ghost">FOR WHO</span><h2 class="h1">받는 사람별로 <em>고르기</em></h2></div><div class="grid2"><div class="cell "><span class="k">친구</span><span class="v">뷰티템<br>향 선물</span></div><div class="cell fill"><span class="k">직장 동료</span><span class="v">커피<br>핸드크림</span></div><div class="cell "><span class="k">고마운 분</span><span class="v">머플러처럼<br>오래 쓰는 것</span></div><div class="cell "><span class="k">가족</span><span class="v">바디 세트<br>겨울 소품</span></div></div></div></div>
 </section>
-
-<section class="card is-photo" id="gf-5">
-  <div class="bg" style="background-image:url(photos/gift/bg5.jpg)"></div>
-  <header class="c-head"><span class="c-series"><i></i>일리의 잡학다식 · 일상 · 연말 선물 추천</span><span class="c-page">05 / 05</span></header>
-  <div class="c-body">
-    <span class="chip">TIP</span>
-    <h2 class="h1">일리의<br><em>선물 고르기 꿀팁</em></h2>
-    <div class="spacer"></div>
-    <ul class="chk">
-      <li><b>1</b>옵션 고르는 모바일 선물하기</li>
-      <li><b>2</b>크리스마스 직전 택배는 일찍</li>
-      <li><b>3</b>짧은 손편지 한 장 더하기</li>
-      <li><b>4</b>취향 타는 건 무난하게</li>
-    </ul>
-  </div>
-  <footer class="c-foot"><span>포장은 리본 하나로도 충분해요</span><span>일상 꿀팁</span></footer>
+<section class="card is-photo soft" id="gf-5">
+  <div class="bg" style="background-image:url(photos/gift/bg5.jpg);background-position:center"></div>
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip">TIP</span><h2 class="h1">선물 고르기 <em>꿀팁</em></h2></div><ol class="steps"><li><b>1</b><span>옵션 고르는 모바일 선물하기<small>받는 사람이 직접 고를 수 있는 상품도 있어요</small></span></li><li><b>2</b><span>크리스마스 직전 택배는 일찍</span></li><li><b>3</b><span>짧은 손편지 한 장 더하기</span></li><li><b>4</b><span>취향 타는 향 · 색은 무난하게</span></li></ol></div></div>
 </section>
 </body>
 </html>
