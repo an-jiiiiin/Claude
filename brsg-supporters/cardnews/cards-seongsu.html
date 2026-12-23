@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>12월 성수 팝업 카드뉴스</title>
+<style>
+/* Layout: 1080×1350 (4:5) 카드, 12컬럼 그리드 · 72px 마진 · 24px 거터 */
+@font-face{font-family:Pretendard;font-weight:400;src:url(fonts/Pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:500;src:url(fonts/Pretendard-Medium.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:600;src:url(fonts/Pretendard-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:700;src:url(fonts/Pretendard-Bold.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:800;src:url(fonts/Pretendard-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:900;src:url(fonts/Pretendard-Black.woff2) format("woff2")}
+
+:root{
+  /* 바른생각 키컬러 — 브랜드 가이드 값으로 교체하면 15장 전부 바뀝니다 */
+  --brand:#C2386A;
+  --brand-deep:#A32B57;
+  --brand-tint:#FCE8EF;
+  --ink:#2A1620;
+  --paper:#FFFFFF;
+  --line:#F2DCE4;
+  --muted:#8E7780;
+
+  --m:72px; --g:24px; --r:28px;
+  --t-hero:104px; --t-h1:76px; --t-h2:48px; --t-body:34px; --t-cap:26px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc;font-family:Pretendard,sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+
+/* ── Card shell ───────────────────────── */
+.card{width:1080px;height:1350px;background:var(--paper);position:relative;overflow:hidden;
+  display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto 1fr auto;column-gap:var(--g);
+  padding:var(--m);margin:0 0 40px}
+.card.is-brand{background:var(--brand);color:#fff}
+.card.is-tint{background:var(--brand-tint)}
+
+/* ── Header / footer components ───────── */
+.c-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;
+  font-size:var(--t-cap);font-weight:700;letter-spacing:.02em}
+.c-series{display:flex;align-items:center;gap:14px}
+.c-series i{width:18px;height:18px;border-radius:50%;background:var(--brand);display:block}
+.is-brand .c-series i{background:#fff}
+.c-page{font-variant-numeric:tabular-nums;color:var(--muted)}
+.is-brand .c-page{color:rgba(255,255,255,.75)}
+.c-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;
+  font-size:22px;font-weight:600;color:var(--muted);border-top:2px solid var(--line);padding-top:24px}
+.is-brand .c-foot{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.3)}
+.is-tint .c-foot{border-color:#D6C9EE}
+
+.c-body{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);
+  row-gap:var(--g);align-content:center}
+
+/* ── Type components ──────────────────── */
+.chip{grid-column:1/-1;justify-self:start;display:inline-block;padding:12px 26px;border-radius:999px;
+  background:var(--brand);color:#fff;font-size:var(--t-cap);font-weight:800;letter-spacing:.02em}
+.is-brand .chip{background:#fff;color:var(--brand)}
+.chip.ghost{background:transparent;border:3px solid currentColor;color:var(--brand)}
+.is-brand .chip.ghost{color:#fff}
+.hero{grid-column:1/-1;font-size:var(--t-hero);font-weight:900;line-height:1.12;letter-spacing:-.035em}
+.h1{grid-column:1/-1;font-size:var(--t-h1);font-weight:800;line-height:1.2;letter-spacing:-.03em}
+.h1 em,.hero em{font-style:normal;color:var(--brand)}
+.is-brand .h1 em,.is-brand .hero em{color:var(--ink)}
+.lead{grid-column:1/-1;font-size:var(--t-body);font-weight:500;line-height:1.6;color:#4A4544}
+.is-brand .lead{color:rgba(255,255,255,.92)}
+.spacer{grid-column:1/-1;height:24px}
+
+/* ── Cell component (grid tile) ────────── */
+.cell{background:var(--paper);border:3px solid var(--line);border-radius:var(--r);padding:36px 34px;
+  display:flex;flex-direction:column;gap:14px;min-width:0}
+.is-tint .cell{border-color:transparent}
+.cell.fill{background:var(--brand);border-color:var(--brand);color:#fff}
+.cell.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.cell .k{font-size:24px;font-weight:800;color:var(--brand);letter-spacing:.04em}
+.cell.fill .k,.cell.dark .k{color:rgba(255,255,255,.75)}
+.cell .v{font-size:40px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.cell .d{font-size:27px;font-weight:500;line-height:1.55;color:#5B5553}
+.cell.fill .d,.cell.dark .d{color:rgba(255,255,255,.85)}
+.cell .num{font-size:96px;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--brand);font-variant-numeric:tabular-nums}
+.cell.fill .num{color:#fff}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}
+.s5{grid-column:span 5}.s4{grid-column:span 4}
+
+/* ── Timeline row component ────────────── */
+.tl{grid-column:1/-1;display:grid;grid-template-columns:230px 1fr;column-gap:36px;padding:34px 0;border-top:3px solid var(--line)}
+.tl:last-child{border-bottom:3px solid var(--line)}
+.tl .y{font-size:56px;font-weight:900;color:var(--brand);letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.tl .y small{display:block;font-size:24px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:8px}
+.tl .t{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.tl .d{font-size:28px;font-weight:500;line-height:1.55;color:#5B5553;margin-top:10px}
+
+/* ── Decorative cover mark ─────────────── */
+.mark{position:absolute;right:-140px;bottom:-160px;width:640px;height:640px;border-radius:50%;
+  border:56px solid rgba(255,255,255,.14);pointer-events:none}
+.mark.inner{right:40px;bottom:40px;width:260px;height:260px;border-width:40px;border-color:rgba(255,255,255,.22)}
+.mark.red{border-color:rgba(229,50,45,.10)}
+.vs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.vs .cell .v{font-size:44px}
+.list{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:28px;font-weight:600;line-height:1.45}
+.list li::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;margin:0 14px 4px 0;opacity:.6}
+.kw{display:flex;flex-wrap:wrap;gap:14px}
+.kw span{padding:12px 24px;border-radius:999px;border:3px solid rgba(255,255,255,.6);font-size:26px;font-weight:700}
+.is-brand .hero em{color:#FFC9DC}
+.chk{grid-column:1/-1;list-style:none;display:flex;flex-direction:column;gap:22px}
+.chk li{display:flex;gap:24px;align-items:center;font-size:42px;font-weight:800;letter-spacing:-.02em;padding:26px 34px;border-radius:24px;background:rgba(255,255,255,.12)}
+.chk li b{flex:none;width:52px;height:52px;border-radius:14px;background:#fff;color:var(--brand);display:grid;place-items:center;font-size:34px}
+.rt{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:4px solid var(--ink)}
+.rt div{padding:30px 22px;border-bottom:3px solid var(--line);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.rt .h{font-size:24px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.rt .big{font-size:52px;font-weight:900;color:var(--brand);letter-spacing:-.03em}
+.rt .lab{font-size:30px;font-weight:800}
+.rt .lab small{display:block;font-size:24px;color:var(--muted);font-weight:700;margin-top:6px}
+
+/* ── Photo background cards ─────────── */
+.card.is-photo{background:#2A0F1C;color:#fff}
+.is-photo .bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;filter:brightness(1.08) saturate(1.05)}
+.is-photo .bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(38,10,24,.30) 0%,rgba(38,10,24,.42) 30%,rgba(38,10,24,.86) 62%,rgba(38,10,24,.94) 100%)}
+.is-photo.top .bg::after{background:linear-gradient(180deg,rgba(38,10,24,.88) 0%,rgba(38,10,24,.62) 45%,rgba(38,10,24,.15) 75%,rgba(38,10,24,.55) 100%)}
+.is-photo>.c-head,.is-photo>.c-body,.is-photo>.c-foot{position:relative;z-index:1}
+.is-photo .c-body{align-content:end;padding-bottom:12px}
+.is-photo.top .c-body{align-content:start;padding-top:40px}
+.is-photo .c-head,.is-photo .c-page{color:rgba(255,255,255,.88)}
+.is-photo .c-series i{background:#FFC9DC}
+.is-photo .c-foot{color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.28)}
+.is-photo .chip{background:#FFC9DC;color:#2A0F1C}
+.is-photo .chip.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}
+.is-photo .h1,.is-photo .hero{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.is-photo .h1 em,.is-photo .hero em{color:#FFC9DC}
+.is-photo .lead{color:rgba(255,255,255,.92)}
+.is-photo .cell{background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(16px)}
+.is-photo .cell .k{color:#FFC9DC}
+.is-photo .cell .d{color:rgba(255,255,255,.82)}
+.is-photo .cell .num{color:#fff}
+.is-photo .cell.fill{background:rgba(194,56,106,.92);border-color:rgba(255,201,220,.4)}
+.is-photo .cell.fill .k{color:rgba(255,255,255,.8)}
+.is-photo .cell.dark{background:rgba(0,0,0,.5);border-color:rgba(255,255,255,.18)}
+.is-photo .chk li{background:rgba(255,255,255,.14);backdrop-filter:blur(16px)}
+.sched{grid-column:1/-1;display:flex;flex-direction:column;gap:12px}
+.sched div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:22px 30px;border-radius:22px;
+  background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.2);backdrop-filter:blur(16px)}
+.sched b{font-size:36px;font-weight:800;letter-spacing:-.02em}
+.sched span{font-size:28px;font-weight:700;color:#FFC9DC;font-variant-numeric:tabular-nums;text-align:right}
+.sched small{display:block;font-size:22px;font-weight:600;color:rgba(255,255,255,.75);margin-top:4px}
+.is-photo.soft .bg{filter:blur(6px) brightness(1.05);transform:scale(1.06)}
+.cell .v small{display:block;font-size:26px;font-weight:600;opacity:.8;margin-top:6px}
+/* ── 정사각형 1080×1080 (네이버 모바일 썸네일 1:1 크롭 대응) ── */
+.card{height:1080px;--m:64px;--t-hero:96px;--t-h1:68px;--t-body:30px;--t-cap:24px}
+.is-photo .c-body{align-content:center;padding-bottom:0}
+.is-photo.top .c-body{align-content:center;padding-top:0}
+.split{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}
+.split .txt{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.plate{background:#fff;border-radius:32px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.45);aspect-ratio:1;display:grid;place-items:center;position:relative}
+.plate img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.plate .tag{position:absolute;left:18px;bottom:16px;font-size:20px;font-weight:800;color:#A32B57;background:#FCE8EF;padding:6px 14px;border-radius:999px}
+.plate.empty{background:rgba(255,255,255,.12);border:3px dashed rgba(255,255,255,.55);box-shadow:none}
+.plate.empty::after{content:"제품 사진";font-size:28px;font-weight:800;color:rgba(255,255,255,.8)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+.mini .cell{padding:22px 22px;gap:8px}
+.mini .cell .k{font-size:20px}.mini .cell .v{font-size:30px}.mini .cell .num{font-size:64px}
+.sched div{padding:16px 26px}.sched b{font-size:30px}.sched span{font-size:26px}.sched small{font-size:19px}
+.chk{gap:16px}.chk li{font-size:36px;padding:20px 28px}
+.lead{font-size:28px}
+
+/* ── 검수 후 레이아웃: 머리·꼬리 없음, 사방 80px, 8px 배수 간격 ── */
+.card{--m:80px;grid-template-rows:1fr}
+.c-body{align-content:center!important;padding:0!important;row-gap:0}
+.stack{grid-column:1/-1;display:flex;flex-direction:column;gap:48px}
+.ttl{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.ttl .chip{margin:0}
+.ttl .hero{font-size:88px;line-height:1.12}
+.ttl .h1{font-size:72px;line-height:1.15}
+.row{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;height:360px;grid-template-rows:360px}
+.row .plate{width:360px;height:360px;aspect-ratio:auto;padding:32px;border-radius:32px}
+.cells{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:24px;height:100%}
+.cells .cell{padding:24px 28px;overflow:hidden;border-radius:24px;gap:10px;justify-content:space-between}
+.cells .cell .k{font-size:22px;letter-spacing:.02em}
+.cells .cell .v{font-size:30px;line-height:1.3}
+.cells .cell .num{font-size:68px;line-height:1}
+.cells .cell .num small{font-size:34px;font-weight:800;margin-left:4px}
+.cells .wide{grid-column:1/-1}
+.stack>.sched,.stack>.chk{margin:0}
+</style>
+<script>
+/* 제품 사진 파일이 없으면 빈 자리 표시로 바꿔 둡니다 */
+addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.plate img').forEach(i=>{i.onerror=()=>{i.closest('.plate').classList.add('empty');i.remove()};if(i.complete&&!i.naturalWidth)i.onerror()}));
+</script>
+<style>
+/* ── 후속 편 전용 컴포넌트 ── */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.duo figure{margin:0;display:flex;flex-direction:column;gap:16px}
+.duo .plate{height:340px;aspect-ratio:auto;padding:28px}
+.duo figcaption{font-size:30px;font-weight:800;text-align:center}
+.duo figcaption em{font-style:normal;color:#FFC9DC}
+.cmp{display:flex;flex-direction:column;gap:12px}
+.cmp div{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;
+  padding:20px 28px;border-radius:22px;background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.2);backdrop-filter:blur(16px)}
+.cmp div.h{background:rgba(194,56,106,.92);border-color:rgba(255,201,220,.4)}
+.cmp b{font-size:26px;font-weight:800;color:#FFC9DC}
+.cmp div.h b,.cmp div.h span{color:#fff}
+.cmp span{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.cmp span small{display:block;font-size:20px;font-weight:600;color:rgba(255,255,255,.75);margin-top:4px}
+.ing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 24px}
+.ing div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 24px;border-radius:18px;
+  background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.2);backdrop-filter:blur(16px)}
+.ing b{font-size:28px;font-weight:700}
+.ing span{font-size:28px;font-weight:800;color:#FFC9DC;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.steps li{display:flex;gap:20px;align-items:center;padding:18px 24px;border-radius:20px;
+  background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.2);backdrop-filter:blur(16px)}
+.steps li>b{flex:none;width:48px;height:48px;border-radius:14px;background:#FFC9DC;color:#2A0F1C;display:grid;place-items:center;font-size:26px;font-weight:900}
+.steps li span{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.steps li small{display:block;font-size:21px;font-weight:600;color:rgba(255,255,255,.78);margin-top:2px}
+.note{font-size:24px;font-weight:700;color:#FFC9DC;text-align:center}
+.lead{max-width:none}
+</style>
+<style>
+/* ── 일상 · 뷰티 세트 공통 그리드 컴포넌트 ── */
+.plate.photo{padding:0;background-size:cover;background-position:center;overflow:hidden}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.grid2 .cell{padding:32px;border-radius:24px;gap:12px;min-width:0}
+.grid2 .cell .k{font-size:22px;letter-spacing:.02em}
+.grid2 .cell .v{font-size:34px;line-height:1.3}
+.grid2 .cell .d{font-size:22px;line-height:1.5}
+.grid2 .cell .num{font-size:72px;line-height:1}
+.grid2 .cell .num small{font-size:34px;font-weight:800;margin-left:4px}
+.grid2 .wide{grid-column:1/-1}
+.cmp.c3 div{grid-template-columns:248px minmax(0,1fr) 128px}
+.cmp.c3 span:last-child{text-align:right}
+.ttl .lead{font-size:30px;line-height:1.5;margin:0}
+.ttl .hero{font-size:88px}
+</style>
+</head>
+<body>
+<section class="card is-photo top" id="ss-1">
+  <div class="bg" style="background-image:url(photos/seongsu/bg1.jpg);background-position:center"></div>
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip">DECEMBER POP-UP</span><h1 class="hero">12월 성수 팝업<br><em>BEST 5</em></h1></div><div class="row"><div class="plate photo" style="background-image:url(photos/seongsu/bg2.jpg)"></div><div class="cells"><div class="cell fill"><span class="k">01 · ~12.28</span><span class="v">올리브영<br>어워즈</span></div><div class="cell "><span class="k">02 · ~12.30</span><span class="v">토리든</span></div><div class="cell "><span class="k">03 · ~2.10</span><span class="v">온그리디언츠</span></div><div class="cell "><span class="k">04 · 05</span><span class="v">베리시<br>쿠에른</span></div></div></div></div></div>
+</section>
+<section class="card is-photo" id="ss-2">
+  <div class="bg" style="background-image:url(photos/seongsu/bg2.jpg);background-position:center"></div>
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip ghost">01 · 02 BEAUTY</span><h2 class="h1">올리브영 어워즈<br><em>&amp; 토리든</em></h2></div><div class="cmp c3"><div class="h"><b>팝업</b><span>기간 · 시간</span><span>장소</span></div><div><b>올리브영 어워즈</b><span>~12.28<small>매일 10:00~22:00</small></span><span>올리브영N</span></div><div><b>토리든</b><span>~12.30<small>매일 10:00~22:00</small></span><span>뷰티 맨션</span></div></div><div class="grid2"><div class="cell fill"><span class="k">어워즈 혜택</span><span class="v">QR 스탬프 4개<br>럭키 드로우</span></div><div class="cell "><span class="k">토리든 혜택</span><span class="v">수상템 체험<br>포토존</span></div></div></div></div>
+</section>
+<section class="card is-photo" id="ss-3">
+  <div class="bg" style="background-image:url(photos/seongsu/bg3.jpg);background-position:center"></div>
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip">03 PINK</span><h2 class="h1">온그리디언츠 <em>딸기하우스</em></h2></div><div class="grid2"><div class="cell "><span class="k">기간</span><span class="v">~2027.2.10</span><span class="d">LECT 성수 · 연무장길 65</span></div><div class="cell fill"><span class="k">할인</span><span class="num">60<small>%</small></span><span class="d">최대 할인</span></div><div class="cell wide"><span class="k">방문 선물</span><span class="v">핑크 타포린백 + 핑크 로션 80ml</span><span class="d">팝업 한정 랜덤박스 · 붕어빵 트럭</span></div><div class="cell wide"><span class="k">운영</span><span class="v">매일 12:00~21:00</span></div></div></div></div>
+</section>
+<section class="card is-photo" id="ss-4">
+  <div class="bg" style="background-image:url(photos/seongsu/bg4.jpg);background-position:center"></div>
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip ghost">04 · 05 HOLIDAY</span><h2 class="h1">베리시 X 헬로키티<br><em>&amp; 쿠에른</em></h2></div><div class="cmp c3"><div class="h"><b>팝업</b><span>기간 · 시간</span><span>장소</span></div><div><b>베리시 X 헬로키티</b><span>~12.31<small>매일 11:00~22:00</small></span><span>연무장길</span></div><div><b>쿠에른 홀리데이</b><span>~2027.1.17<small>매일 10:00~22:00</small></span><span>태너리</span></div></div><div class="grid2"><div class="cell fill"><span class="k">베리시</span><span class="v">6만 원 이상<br>행운 카드 뽑기</span></div><div class="cell "><span class="k">쿠에른</span><span class="v">트리 마을<br>핫초콜릿 바</span></div></div></div></div>
+</section>
+<section class="card is-photo soft" id="ss-5">
+  <div class="bg" style="background-image:url(photos/seongsu/bg5.jpg);background-position:center"></div>
+  <div class="c-body"><div class="stack"><div class="ttl"><span class="chip">SCHEDULE</span><h2 class="h1">한눈에 보는 <em>일정표</em></h2></div><div class="sched"><div><b>올리브영 어워즈<small>올리브영N 성수</small></b><span>~12.28</span></div><div><b>토리든<small>올리브영 뷰티 맨션 성수</small></b><span>~12.30</span></div><div><b>베리시 X 헬로키티<small>베리시 성수 플래그십</small></b><span>~12.31</span></div><div><b>쿠에른 홀리데이<small>태너리</small></b><span>~1.17</span></div><div><b>온그리디언츠<small>LECT 성수</small></b><span>~2.10</span></div></div></div></div>
+</section>
+</body>
+</html>
