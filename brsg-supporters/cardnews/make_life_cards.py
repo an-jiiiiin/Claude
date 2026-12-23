@@ -29,6 +29,8 @@ THEMES = {
                deep="#5E3F99", tint="#F0EAFA", ink="#1E1630", line="#E3DAF2", muted="#80779A", accent_rgb="227,211,255"),
     "ml": dict(accent="#FFD2C4", dark="#2A1210", overlay="40,18,14", fill="160,82,79", brand="#A0524F",
                deep="#84403E", tint="#F8EAE6", ink="#2A1816", line="#F0DED9", muted="#8E7975", accent_rgb="255,210,196"),
+    "ig": dict(accent="#B8F0DF", dark="#0C2A22", overlay="10,36,30", fill="46,138,116", brand="#2E8A74",
+               deep="#226E5C", tint="#E3F4EF", ink="#12241F", line="#D6EBE4", muted="#74908A", accent_rgb="184,240,223"),
 }
 
 EXTRA_CSS = """<style>
@@ -228,8 +230,35 @@ def set_ml():
     ]
 
 
+def set_ig():
+    p = "photos/ingr/"
+    return "성분 비교 카드뉴스", [
+        card("ig", 1, p + "bg1.jpg", [ttl("BEAUTY LAB", "비슷한 성분<br><em>차이 비교</em>", hero=True),
+             row(p + "bg2.jpg", [cell("TONE", "글루타치온<br>vs 나이아신", "fill"), cell("TONE", "비타민C 유도체<br>알부틴"),
+                                 cell("BARRIER", "세라마이드<br>히알루론산"), cell("BARRIER", "판테놀<br>스쿠알란")])], top=True),
+        card("ig", 2, p + "bg2.jpg", [ttl("01 TONE CARE", "톤 케어 성분 <em>비교</em>", ghost=True),
+             cmp(("성분", "특징", "미백 고시"), [("글루타치온", "항산화 성분으로 인기<small>단독으로는 미백 기능성 표시 어려움</small>", "X"),
+                                           ("나이아신아마이드", "데일리로 무난한 성분", "O"),
+                                           ("비타민C 유도체", "순수 비타민C보다 안정적<small>고시 성분 4종</small>", "O"),
+                                           ("알부틴", "미백 기능성 고시 성분", "O")]),
+             grid([cell("CHECK", "미백 제품은 기능성 화장품 문구 확인", "dark wide")])]),
+        card("ig", 3, p + "bg3.jpg", [ttl("02 BARRIER", "보습 장벽 성분 <em>비교</em>"),
+             cmp(("성분", "역할", "타입"), [("세라마이드", "각질층 지질 채우기<small>장벽이 약할 때 가장 직접적</small>", "장벽"),
+                                         ("히알루론산", "수분을 끌어당겨 붙잡기", "수분"),
+                                         ("판테놀", "수분 유지 · 진정 돕기", "진정"),
+                                         ("스쿠알란", "유분막으로 수분 증발 줄이기", "오일")])]),
+        card("ig", 4, p + "bg4.jpg", [ttl("03 MATCH", "피부 고민별 <em>성분 조합</em>", ghost=True),
+             grid([cell("칙칙한 톤", "나이아신아마이드<br>비타민C 유도체", "fill"), cell("속당김", "히알루론산<br>판테놀"),
+                   cell("장벽이 약할 때", "세라마이드<br>판테놀"), cell("겉이 거칠 때", "스쿠알란<br>세라마이드"),
+                   cell("TIP", "톤 케어 하나 + 장벽 케어 하나", "wide")])]),
+        card("ig", 5, p + "bg5.jpg", [ttl("TIP", "일리의 <em>성분 고르기 꿀팁</em>"),
+             steps([("기능성 화장품 문구부터 확인", "미백은 고시 성분 기준"), ("새 성분은 한 번에 하나씩", ""),
+                    ("톤 케어 하는 날엔 선크림", ""), ("자극이 느껴지면 장벽 케어 먼저", "심하면 피부과 전문의와 상담")])], soft=True),
+    ]
+
+
 SETS = {"ss": ("seongsu", set_ss), "wf": ("winterfesta", set_wf), "gf": ("gift", set_gf),
-        "dr": ("dryskin", set_dr), "ml": ("mlbb", set_ml)}
+        "dr": ("dryskin", set_dr), "ml": ("mlbb", set_ml), "ig": ("ingredient", set_ig)}
 
 if __name__ == "__main__":
     for key in (sys.argv[1:] or SETS):
