@@ -12,12 +12,13 @@ for i, p in enumerate(posts, 1):
         CAPTIONS[num] = cap
 
 TABS = [("미션 1 · 1회차", "컬처클럽 소개"), ("미션 1 · 2회차", "브랜드 제대로 알기"),
-        ("미션 1 · 3회차", "캠페인 연대기"), ("미션 2", "바른생각 젤"), ("미션 3", "올리브영 콘돔"), ("올리브영 체험단", "원더바스 팩클렌저"), ("체험단", "BAS 옐로우 탈취제"), ("재테크", "연말정산 막차"), ("재테크", "파킹통장 vs CMA"), ("체험단", "선유도 두피스파"), ("재테크", "ISA 만기 활용법"), ("재테크", "잠자는 내 돈 찾기"), ("일상", "12월 성수 팝업 BEST 5"), ("재테크", "고향사랑기부제"), ("체험단", "모모글로우 콜라겐 젤리"), ("일상", "서울윈터페스타 데이트 코스"), ("재테크", "월세 세액공제"), ("일상", "연말 선물 추천"), ("재테크", "자동차세 연납"), ("뷰티", "겨울 건조 피부 루틴"), ("재테크", "청약통장 소득공제"), ("뷰티", "MLBB 틴트 추천"), ("12월 미션 3", "SOX-MAS 양말 이벤트"), ("뷰티", "비슷한 성분 비교"), ("재테크", "K-패스 모두의카드")]
+        ("미션 1 · 3회차", "캠페인 연대기"), ("미션 2", "바른생각 젤"), ("미션 3", "올리브영 콘돔"), ("올리브영 체험단", "원더바스 팩클렌저"), ("체험단", "BAS 옐로우 탈취제"), ("재테크", "연말정산 막차"), ("재테크", "파킹통장 vs CMA"), ("체험단", "선유도 두피스파"), ("재테크", "ISA 만기 활용법"), ("재테크", "잠자는 내 돈 찾기"), ("일상", "12월 성수 팝업 BEST 5"), ("재테크", "고향사랑기부제"), ("체험단", "모모글로우 콜라겐 젤리"), ("일상", "서울윈터페스타 데이트 코스"), ("재테크", "월세 세액공제"), ("일상", "연말 선물 추천"), ("재테크", "자동차세 연납"), ("뷰티", "겨울 건조 피부 루틴"), ("재테크", "청약통장 소득공제"), ("뷰티", "MLBB 틴트 추천"), ("12월 미션 3", "SOX-MAS 양말 이벤트"), ("뷰티", "비슷한 성분 비교"), ("재테크", "K-패스 모두의카드"), ("체험단", "영등포 천사곱창")]
 SET = sys.argv[1] if len(sys.argv) > 1 else "brsg"
 MONEY = [8, 9, 11, 12, 14, 17, 19, 21, 25]
 LIFE = [13, 15, 16, 18, 20, 22, 24]
-SHOW = (MONEY[::-1] if SET == "money" else LIFE[::-1] if SET == "life"
-        else [i for i in range(1, len(posts) + 1) if i not in MONEY + LIFE])
+REVIEW = [26]
+SHOW = (MONEY[::-1] if SET == "money" else LIFE[::-1] if SET == "life" else REVIEW[::-1] if SET == "review"
+        else [i for i in range(1, len(posts) + 1) if i not in MONEY + LIFE + REVIEW])
 REVIEWS = json.loads((ROOT / "posts" / "reviews.json").read_text(encoding="utf-8"))
 
 panels, tabs = [], []
@@ -140,6 +141,9 @@ for i in SHOW:
             f'<figure class="cn"><img src="png/sx-{n}.png" alt="SOX-MAS 카드뉴스 {n}: {caps[n-1]}" width="1080" height="1080" loading="lazy">'
             f'<figcaption><b>{n}</b> {caps[n-1]}</figcaption></figure>' for n in range(1, 6))
         n_photo = "카드뉴스 5장 + 직접 캡처 5장"
+    elif i == 26:
+        cards = ""
+        n_photo = "사진 16장 + GIF 1개 + 지도 + 공정위 문구"
     elif i == 10:
         cards = ""
         n_photo = "사진 15장 + GIF 1개 + 지도 + 공정위 배너"
@@ -186,7 +190,7 @@ for i in SHOW:
 </section>''')
 
 DATA = json.dumps({str(i - 1): {"title": posts[i - 1]["title"], "plain": posts[i - 1]["plain"]} for i in SHOW}, ensure_ascii=False)
-REV = json.dumps([r["text"] for r in REVIEWS] if SET not in ("money", "life") else [], ensure_ascii=False)
+REV = json.dumps([r["text"] for r in REVIEWS] if SET not in ("money", "life", "review") else [], ensure_ascii=False)
 
 page = f'''<!DOCTYPE html>
 <html lang="ko">
@@ -383,6 +387,24 @@ elif SET == "life":
     </ul>""", page, count=1, flags=re.S)
     (ROOT / "life.html").write_text(page, encoding="utf-8")
     print("life.html written", len(page))
+elif SET == "review":
+    import re
+    page = page.replace("<title>바른생각 서포터즈 원고</title>", "<title>일리의 잡학다식 체험단 후기 원고</title>")
+    page = re.sub(r"<h1><b>바른생각</b>.*?</h1>", "<h1><b>일리의 잡학다식</b> 체험단 후기 원고</h1>", page)
+    page = re.sub(r"(</h1>\n    <p>).*?(</p>)", r"\1맛집 · 뷰티 · 협찬 체험단 후기 · 최신 편이 맨 앞이에요\2", page, count=1)
+    for a, b in [("#E5322D", "#A9432B"), ("#B4231F", "#8A3421"), ("#FDECEA", "#FBE9E2"),
+                 ("#FF5A52", "#E07A5C"), ("#FF8A84", "#EDA48C"), ("#3A1E1D", "#3A1F17"),
+                 ("#F7F4F3", "#FAF5F2"), ("#E9E1DF", "#EBDDD6")]:
+        page = page.replace(a, b)
+    page = re.sub(r"<ul>\s*<li>'서식 포함 복사'.*?</ul>", """<ul>
+      <li>'서식 포함 복사'는 PC 네이버 블로그 에디터에서 서식이 가장 잘 유지돼요. 모바일 앱은 굵기·색 일부가 빠질 수 있어요.</li>
+      <li>점선 박스는 사진 넣는 자리예요. '보내 주신 사진'은 이미 받은 사진이고 '추가 촬영'은 가지고 계신 다른 사진으로 채우면 돼요.</li>
+      <li>영등포 천사곱창 미션: 키워드 영등포맛집 · 영등포역맛집 · 영등포곱창(제목과 본문에 모두 들어 있음) ✅ · 사진 15장 이상(16자리) ✅ · 1,000자 이상 ✅ · 지도 첨부(에디터 › 장소에서 주소 검색) ✅ · 동영상 또는 GIF(움짤 자리 1곳) ✅ · 공정위 표기(맨 위 문구) ✅</li>
+      <li>천사곱창: 가이드에서 '방문형 필수 체크 사항' 아래가 잘려 있어요. 공정위 문구나 배너 위치, 금지 표현, 업로드 기한이 따로 있으면 알려 주세요. 메뉴 가격과 영업시간은 가이드에 없어서 넣지 않았어요.</li>
+      <li>천사곱창: 맛 표현(바삭 · 고소 · 잡내 없음)과 '가격 부담 없음'은 실제 느낌대로 고쳐 주세요. 반찬 이름도 실제와 다르면 바꿔 주세요.</li>
+    </ul>""", page, count=1, flags=re.S)
+    (ROOT / "review.html").write_text(page, encoding="utf-8")
+    print("review.html written", len(page))
 else:
     (ROOT / "index.html").write_text(page, encoding="utf-8")
     print("index.html written", len(page))
