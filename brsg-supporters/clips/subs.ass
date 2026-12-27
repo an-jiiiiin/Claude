@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Pretendard ExtraBold,80,&H00FFFFFF,&H00FFFFFF,&H00141414,&H80000000,0,0,0,0,100,100,0,0,1,8,3,2,60,60,470,1
+Style: Top,Pretendard ExtraBold,112,&H00FFFFFF,&H00FFFFFF,&H00141414,&H80000000,0,0,0,0,100,100,0,0,1,10,4,8,60,60,300,1
+Style: Info,Pretendard Bold,56,&H00141414,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,18,0,2,60,60,470,1
+Style: Tag,Pretendard Bold,38,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,3,0,7,56,56,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:28.40,Tag,,0,0,0,,#협찬 · 곡물도감 제품 제공
+Dialogue: 0,0:00:00.10,0:00:02.40,Top,,0,0,0,,{\fscx70\fscy70\t(0,150,\fscx100\fscy100)}홍진경 두유\N{\c&H4DE1FF&}아시나요?
+Dialogue: 0,0:00:02.40,0:00:05.40,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}관리의 신 {\c&H4DE1FF&}홍진경{\c&HFFFFFF&}님이\N매일 드신다는 그 두유
+Dialogue: 0,0:00:05.40,0:00:08.80,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}{\c&H4DE1FF&}곡물도감{\c&HFFFFFF&}\N21곡 서리태 가득 콩물두유
+Dialogue: 0,0:00:08.80,0:00:11.60,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}한 팩씩이라\N출근길 가방에 {\c&H4DE1FF&}쏙
+Dialogue: 0,0:00:11.60,0:00:16.00,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}국산 서리태 +\N국산 {\c&H4DE1FF&}21가지 곡물
+Dialogue: 0,0:00:16.00,0:00:18.00,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}주르륵이 아니라
+Dialogue: 0,0:00:18.00,0:00:20.00,Sub,,0,0,0,,{\fscx70\fscy70\t(0,150,\fscx110\fscy110)}이렇게 {\c&H4DE1FF&}꾸덕{\c&HFFFFFF&}해요
+Dialogue: 0,0:00:20.00,0:00:22.40,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}{\c&H4DE1FF&}무가당{\c&HFFFFFF&}인데\N고소함 가득
+Dialogue: 0,0:00:22.40,0:00:25.40,Sub,,0,0,0,,{\fscx80\fscy80\t(0,120,\fscx100\fscy100)}21곡은 {\c&H4DE1FF&}진짜 맛있어요
+Dialogue: 0,0:00:25.40,0:00:28.40,Top,,0,0,0,,{\fscx70\fscy70\t(0,150,\fscx100\fscy100)}곡물도감\N{\c&H4DE1FF&}21곡 서리태 콩물두유
+Dialogue: 0,0:00:25.60,0:00:28.40,Info,,0,0,0,,72kcal · 식물성 단백질 6g · 무가당
