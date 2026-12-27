@@ -36,6 +36,7 @@ PALETTES = {
     "mlbb":          {"main": "#A0524F", "deep": "#84403E", "tint": "#F8EAE6"},  # MLBB 로지 브라운
     "ingr":          {"main": "#2E8A74", "deep": "#226E5C", "tint": "#E3F4EF"},  # 성분 비교 민트 그린
     "gopchang":      {"main": "#A9432B", "deep": "#8A3421", "tint": "#FBE9E2"},  # 곱창 구이 숯불 레드브라운
+    "heukimja":      {"main": "#5B4A3F", "deep": "#43362D", "tint": "#F3EEE8"},  # 흑임자 차콜 브라운 · 두유 베이지
     "wonderbath":    {"main": "#A8692A", "deep": "#8E561F", "tint": "#FBF1CF"},  # 원더바스 허니 앰버 · 레몬 옐로
 }
 
@@ -178,7 +179,7 @@ def build(src: Path):
 
 
 if __name__ == "__main__":
-    posts = [build(ROOT / "src" / f"post{i}.txt") for i in range(1, 28)]
+    posts = [build(ROOT / "src" / f"post{i}.txt") for i in range(1, 29)]
     for i, p in enumerate(posts, 1):
         (ROOT / f"post{i}.html").write_text(
             f'<!doctype html><meta charset="utf-8"><title>{html.escape(p["title"])}</title>'
