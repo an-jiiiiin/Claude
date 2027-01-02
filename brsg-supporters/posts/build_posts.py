@@ -40,6 +40,7 @@ PALETTES = {
     "uniu":          {"main": "#6E6A8E", "deep": "#56527A", "tint": "#EEEDF5"},  # 유니유 실버 라벤더
     "hotfit":        {"main": "#E2412A", "deep": "#B93220", "tint": "#FDECE8"},  # 핫핏 패키지 레드 오렌지
     "baettasun":     {"main": "#E07B12", "deep": "#B8620A", "tint": "#FFF1DF"},  # 배-따순생각 패키지 오렌지
+    "vastly":        {"main": "#5E7D4F", "deep": "#4A6640", "tint": "#EEF3E6"},  # 바스틀리 대나무 그린
     "wonderbath":    {"main": "#A8692A", "deep": "#8E561F", "tint": "#FBF1CF"},  # 원더바스 허니 앰버 · 레몬 옐로
 }
 
@@ -182,7 +183,7 @@ def build(src: Path):
 
 
 if __name__ == "__main__":
-    posts = [build(ROOT / "src" / f"post{i}.txt") for i in range(1, 36)]
+    posts = [build(ROOT / "src" / f"post{i}.txt") for i in range(1, 37)]
     for i, p in enumerate(posts, 1):
         (ROOT / f"post{i}.html").write_text(
             f'<!doctype html><meta charset="utf-8"><title>{html.escape(p["title"])}</title>'
